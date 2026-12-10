@@ -651,3 +651,171 @@ const STUDY_DATABASE = {
     }
   ]
 };
+
+// 3. Complete Next-Rank Testing Requirements Checklist (indexed by Current Rank -> Next Belt Test)
+const TESTING_REQUIREMENTS = {
+  "10": {
+    nextRank: "10th KYU Basic Test / 8th KYU Yellow Belt",
+    fee: "10th KYU Basic: Free (after 6 wks) | 8th KYU Yellow: $50",
+    notes: "9th KYU Yellow Belt ($50) is for ages 10 & under only (27 Movements + 2 Combinations).",
+    items: [
+      { id: "req10_kata1", cat: "Kata", text: "Ni-Ju Shichi No Kata (27 Movements)" },
+      { id: "req10_kata2", cat: "Kata", text: "Kihon Kata Shodan" },
+      { id: "req10_basics", cat: "Basics", text: "Basic Punches, Blocks, Kicks (25 each; front & back legs) & Basic Stances" },
+      { id: "req10_hand", cat: "Basics", text: "5 Basic hand, elbow, & knee techniques" },
+      { id: "req10_kumite", cat: "Sparring", text: "Ippon Kumite #1 & Japanese-style sparring" },
+      { id: "req10_break", cat: "Breaking", text: "1 hand technique & 1 foot technique" },
+      { id: "req10_comb1", cat: "Combinations", text: "Front kick, spinning round kick using same foot" },
+      { id: "req10_comb2", cat: "Combinations", text: "Front leg round kick, spinning sidekick" },
+      { id: "req10_comb3", cat: "Combinations", text: "Twisting reverse punch" },
+      { id: "req10_comb4", cat: "Combinations", text: "Down block 45° shikodachi, then reverse punch in zenkutsudachi" }
+    ]
+  },
+  "8": {
+    nextRank: "7th KYU Yellow Belt",
+    fee: "$50",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "req8_kata1", cat: "Kata", text: "Kihon Kata Nidan" },
+      { id: "req8_kata2", cat: "Kata", text: "Kihon Kata Sandan" },
+      { id: "req8_kumite", cat: "Sparring", text: "Ippon Kumite 1 & 2" },
+      { id: "req8_break", cat: "Breaking", text: "2-Foot Techniques" },
+      { id: "req8_comb1", cat: "Combinations", text: "Front leg front kick, back leg front kick, step forward reverse punch" },
+      { id: "req8_comb2", cat: "Combinations", text: "Back leg round kick, skip sidekick, back fist" }
+    ]
+  },
+  "7": {
+    nextRank: "6th KYU Blue Belt",
+    fee: "$50",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "req7_kata1", cat: "Kata", text: "Kihon Kata Yondan" },
+      { id: "req7_kata2", cat: "Kata", text: "Zen Shin Kotai" },
+      { id: "req7_kumite", cat: "Sparring", text: "Ippon Kumite 1 thru 3" },
+      { id: "req7_break", cat: "Breaking", text: "1 foot, 1 hand, and Flying Side Kick or Double Jump Front Kick" },
+      { id: "req7_comb1", cat: "Combinations", text: "Sliding forward back fist, reverse punch, round kick" },
+      { id: "req7_comb2", cat: "Combinations", text: "Slow-motion spinning sidekick, without putting foot down side kick again, face opposite direction down block" }
+    ]
+  },
+  "6": {
+    nextRank: "5th KYU Blue Belt",
+    fee: "$50",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "req6_kata1", cat: "Kata", text: "Shihohai" },
+      { id: "req6_wpn1", cat: "Weapons", text: "Nunchaku — Kihon Kata" },
+      { id: "req6_kumite", cat: "Sparring", text: "Ippon Kumite 1 thru 4" },
+      { id: "req6_break", cat: "Breaking", text: "2 boards Side Kick, 1 Hand technique, Double Jump Front Kick" },
+      { id: "req6_comb1", cat: "Combinations", text: "Front foot round kick, same foot skip side kick, back fist, reverse punch" },
+      { id: "req6_comb2", cat: "Combinations", text: "Slow-motion 4 round kicks in all 4 directions without putting foot down, end with down block, reverse punch" }
+    ]
+  },
+  "5": {
+    nextRank: "4th KYU Green Belt",
+    fee: "$50",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "req5_kata1", cat: "Kata", text: "Seisan" },
+      { id: "req5_wpn1", cat: "Weapons", text: "Nunchaku — Kihon Kata & Kihon Kata Shodan" },
+      { id: "req5_kumite", cat: "Sparring", text: "Ippon Kumite 1 thru 5" },
+      { id: "req5_break", cat: "Breaking", text: "2 boards Side Kick, 1 Hand technique, Spinning Back Kick" },
+      { id: "req5_comb1", cat: "Combinations", text: "Slow-motion front kick, round kick, and side kick using back leg (double kicks without putting foot down)" },
+      { id: "req5_comb2", cat: "Combinations", text: "Knee block, back fist, reverse punch, front kick, and double jump front kick" }
+    ]
+  },
+  "4": {
+    nextRank: "3rd KYU Green Belt",
+    fee: "$50",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "req4_wpn1", cat: "Weapons", text: "Bo Kata — Shodan" },
+      { id: "req4_sd", cat: "Self Defense", text: "5 Self Defense Techniques" },
+      { id: "req4_break", cat: "Breaking", text: "Spinning Back Side Kick (1 board), Side Kick (2 boards), 1 hand technique" },
+      { id: "req4_comb1", cat: "Combinations", text: "Front kick back to same position, 360° spinning hook kick put foot down, same foot round kick" },
+      { id: "req4_comb2", cat: "Combinations", text: "Sliding 45° backward, down block, back fist, reverse punch, same hand ridge hand, spinning hook kick" }
+    ]
+  },
+  "3": {
+    nextRank: "2nd KYU Brown Belt",
+    fee: "$50",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "req3_kata1", cat: "Kata", text: "Niseishi" },
+      { id: "req3_wpn1", cat: "Weapons", text: "Bo Kata — Shodan & Nidan" },
+      { id: "req3_wpn2", cat: "Weapons", text: "Sai Kata — Zen Shin Kotai" },
+      { id: "req3_sd", cat: "Self Defense", text: "5 Self Defense Techniques" },
+      { id: "req3_break", cat: "Breaking", text: "Side Kick (2 boards), Spinning Back Hook Kick, 1 hand technique, Flying Side Kick or Double Jump Front Kick" },
+      { id: "req3_comb1", cat: "Combinations", text: "Sliding forward 45°, outside center block, same hand back fist, reverse punch, spinning hook kick without putting foot down round kick" },
+      { id: "req3_comb2", cat: "Combinations", text: "Back leg round kick, jump spinning crescent kick, back fist, reverse punch" }
+    ]
+  },
+  "2": {
+    nextRank: "1st KYU Brown Belt",
+    fee: "$50",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "req2_kata1", cat: "Kata", text: "Rohai Sho" },
+      { id: "req2_wpn1", cat: "Weapons", text: "Bo Kata — Shodan, Nidan, & Sandan" },
+      { id: "req2_wpn2", cat: "Weapons", text: "Sai Kata — Zen Shin Kotai & Shiho Hai" },
+      { id: "req2_sd", cat: "Self Defense", text: "5 Self Defense Techniques" },
+      { id: "req2_break", cat: "Breaking", text: "Side Kick (2 boards), Spinning Back Kick, Flying Side or Double Jump Front Kick, 1 Hand Technique" },
+      { id: "req2_comb1", cat: "Combinations", text: "Sliding forward 45°, outside center block, same hand back fist, reverse punch, spinning hook kick without putting foot down round kick" },
+      { id: "req2_comb2", cat: "Combinations", text: "Back leg round kick, jump spinning crescent kick, back fist, reverse punch" }
+    ]
+  },
+  "1": {
+    nextRank: "1st Degree Black Belt (Shodan)",
+    fee: "$150 + 4 Gi Photos (2x2) + Yoshukai Tie & Suit Patch ($50 set)",
+    notes: "Written Black Belt Exam (30 min) + dress suit, hakama, tonfa, and katana required.",
+    items: [
+      { id: "req1_kata", cat: "Kata", text: "All Open-Hand Katas thru Rohai Sho" },
+      { id: "req1_wpn", cat: "Weapons", text: "3 Bo Katas, 3 Nunchaku Katas, and 3 Sai Katas" },
+      { id: "req1_kumite", cat: "Sparring", text: "Ippon Kumite 1 thru 5" },
+      { id: "req1_break", cat: "Breaking", text: "2 hand techniques, 1 Stationary Kick (2 boards), Spinning Back Hook Kick, & Double Jump Front Kick" },
+      { id: "req1_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
+      { id: "req1_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" },
+      { id: "req1_exam", cat: "Written & Gear", text: "Written Black Belt Exam + Dress Suit, Hakama, Tonfa & Katana" }
+    ]
+  },
+  "b1": {
+    nextRank: "2nd Degree Black Belt (Nidan)",
+    fee: "$175 + 4 Gi Photos (2x2)",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "reqb1_kata", cat: "Kata", text: "Open-Hand: Rohai Dai, Tenshin, Mugen, Bassai, Chinto" },
+      { id: "reqb1_wpn1", cat: "Weapons", text: "Sai Kata — Rohai Dai, Mugen, and Bassai" },
+      { id: "reqb1_wpn2", cat: "Weapons", text: "Bo Kata — Shounnokon" },
+      { id: "reqb1_break", cat: "Breaking", text: "2 Stationary Kicks (2 boards), 1 Spinning Kick, 1 Jump Kick, 1 Fist" },
+      { id: "reqb1_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
+      { id: "reqb1_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" }
+    ]
+  },
+  "b2": {
+    nextRank: "3rd Degree Black Belt (Sandan)",
+    fee: "$200 + 4 Gi Photos (2x2)",
+    notes: "Plus all requirements for previous ranks.",
+    items: [
+      { id: "reqb2_kata", cat: "Kata", text: "Open-Hand: Sochin" },
+      { id: "reqb2_wpn1", cat: "Weapons", text: "Sai — Yosei No Kata Sai & Sai tai Bo (1 thru 5)" },
+      { id: "reqb2_wpn2", cat: "Weapons", text: "Nunchaku — Yo Shu Dai" },
+      { id: "reqb2_wpn3", cat: "Weapons", text: "Tonfa — Tensho" },
+      { id: "reqb2_break", cat: "Breaking", text: "3 Kicks (1 double board) & 2 Hand Techniques" },
+      { id: "reqb2_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
+      { id: "reqb2_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" }
+    ]
+  },
+  "b3": {
+    nextRank: "4th Degree Black Belt (Yondan)",
+    fee: "$250 + 4 Gi Photos (2x2)",
+    notes: "5th–7th Dan Fees: Shihan $250 | 5th $300 | 6th $350 | 7th $400.",
+    items: [
+      { id: "reqb3_kata", cat: "Kata", text: "Open-Hand: San Shi Ryu" },
+      { id: "reqb3_wpn1", cat: "Weapons", text: "Bo — Bo tai Bo" },
+      { id: "reqb3_wpn2", cat: "Weapons", text: "Iai — Samurai Sword (1 thru 8)" },
+      { id: "reqb3_wpn3", cat: "Weapons", text: "Sai — Sai tai Bo (1 thru 6)" },
+      { id: "reqb3_break", cat: "Breaking", text: "3 Kicks (1 double board) & 2 Hand Techniques" },
+      { id: "reqb3_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
+      { id: "reqb3_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" }
+    ]
+  }
+};

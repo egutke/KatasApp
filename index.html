@@ -275,6 +275,35 @@
         .nav-item.active { color: var(--accent); }
         .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
 
+        /* --- Next Test Requirements Checklist --- */
+        .req-meta-box {
+            background-color: rgba(255, 71, 87, 0.1);
+            border: 1px solid rgba(255, 71, 87, 0.3);
+            border-radius: 8px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            font-size: 0.84rem;
+        }
+        .req-meta-box strong { color: var(--accent); display: block; font-size: 0.92rem; margin-bottom: 2px; }
+        .req-meta-box .req-fee { color: var(--text-main); font-weight: 600; }
+        .req-meta-box .req-note { color: var(--text-muted); font-size: 0.78rem; margin-top: 3px; }
+        .req-checklist { display: flex; flex-direction: column; gap: 8px; }
+        .req-item {
+            display: flex; align-items: flex-start; gap: 10px;
+            background-color: var(--bg-card); padding: 10px 12px; border-radius: 8px;
+            cursor: pointer; transition: var(--transition);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+        }
+        .req-item input[type="checkbox"] {
+            width: 20px; height: 20px; margin-top: 2px; accent-color: var(--success); flex-shrink: 0; cursor: pointer;
+        }
+        .req-item-body { flex: 1; font-size: 0.88rem; line-height: 1.35; }
+        .req-item-cat {
+            font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px;
+            color: var(--accent); font-weight: 800; display: block; margin-bottom: 2px;
+        }
+        .req-item.checked .req-item-text { text-decoration: line-through; opacity: 0.55; }
+
         /* --- App Version Text --- */
         .version-text {
             text-align: center; font-size: 0.7rem; color: var(--text-muted);
@@ -435,6 +464,32 @@
 
     <!-- ==================== VIEW 4: DATA & METRICS ==================== -->
     <section id="view-metrics" class="view-panel">
+        <div class="card">
+            <div class="card-header-flex">
+                <div class="card-title" style="margin: 0; padding: 0; border: none;">Next Test Requirements</div>
+                <span id="req-progress-badge" style="font-size: 0.78rem; color: var(--success); font-weight: bold;">0/0 Ready</span>
+            </div>
+            <div class="form-group" style="margin-bottom: 12px;">
+                <label class="dropdown-label" for="reqRankPreviewSelect">Viewing Requirements For Current Rank</label>
+                <select id="reqRankPreviewSelect" onchange="renderTestingRequirements()">
+                    <option value="10">10th KYU White Belt → Yellow Belt</option>
+                    <option value="8">8th KYU Yellow Belt → 7th KYU Yellow</option>
+                    <option value="7">7th KYU Yellow Belt → 6th KYU Blue</option>
+                    <option value="6">6th KYU Blue Belt → 5th KYU Blue</option>
+                    <option value="5">5th KYU Blue Belt → 4th KYU Green</option>
+                    <option value="4">4th KYU Green Belt → 3rd KYU Green</option>
+                    <option value="3">3rd KYU Green Belt → 2nd KYU Brown</option>
+                    <option value="2">2nd KYU Brown Belt → 1st KYU Brown</option>
+                    <option value="1">1st KYU Brown Belt → 1st Dan Black</option>
+                    <option value="b1">1st Degree Black → 2nd Dan Black</option>
+                    <option value="b2">2nd Degree Black → 3rd Dan Black</option>
+                    <option value="b3">3rd Degree Black → 4th Dan Black</option>
+                </select>
+            </div>
+            <div id="req-meta-container" class="req-meta-box"></div>
+            <div id="req-checklist-container" class="req-checklist"></div>
+        </div>
+
         <div class="card">
             <div class="card-title standalone">Kata Cycle Telemetry</div>
             <div class="telemetry-row">
@@ -626,7 +681,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.08";
+const APP_VERSION = "2.09";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -671,7 +726,8 @@ const DEFAULT_STATE = {
     history: [],
     study: {
         mastery: {},      // { itemId: 1 | 3 | 5 }
-        quizHistory: []   // [ { date, mode, score, total } ]
+        quizHistory: [],  // [ { date, mode, score, total } ]
+        checkedReqs: {}   // { reqId: true }
     }
 };
 
@@ -699,10 +755,13 @@ function initApp() {
             appState.history = parsed.history || [];
             appState.study = {
                 mastery: (parsed.study && parsed.study.mastery) ? parsed.study.mastery : {},
-                quizHistory: (parsed.study && parsed.study.quizHistory) ? parsed.study.quizHistory : []
+                quizHistory: (parsed.study && parsed.study.quizHistory) ? parsed.study.quizHistory : [],
+                checkedReqs: (parsed.study && parsed.study.checkedReqs) ? parsed.study.checkedReqs : {}
             };
             
             document.getElementById("rankSelect").value = appState.settings.rankId;
+            const reqPrev = document.getElementById("reqRankPreviewSelect");
+            if (reqPrev) reqPrev.value = appState.settings.rankId;
             document.getElementById("scopeSelect").value = appState.settings.scope;
             document.getElementById("orderSelect").value = appState.settings.order;
         } catch(e) { 
@@ -723,6 +782,9 @@ function initApp() {
     }
 
     updateBeltTheme(appState.settings.rankId);
+    const reqPrevInit = document.getElementById("reqRankPreviewSelect");
+    if (reqPrevInit) reqPrevInit.value = appState.settings.rankId;
+    renderTestingRequirements();
     resetFlashcardDeck();
 
     if (isFirstVisit) {
@@ -745,6 +807,9 @@ function handleDropdownChange() {
     
     updateBeltTheme(appState.settings.rankId);
     enforceWeaponAvailability();
+    const reqPrevDrop = document.getElementById("reqRankPreviewSelect");
+    if (reqPrevDrop) reqPrevDrop.value = appState.settings.rankId;
+    renderTestingRequirements();
     resetApp();
     resetFlashcardDeck();
 }
@@ -1432,6 +1497,52 @@ function showQuizSetup() {
 }
 
 // --- Shared Render & Navigation ---
+function toggleReqCheck(reqId) {
+    if (!appState.study.checkedReqs) appState.study.checkedReqs = {};
+    appState.study.checkedReqs[reqId] = !appState.study.checkedReqs[reqId];
+    saveState();
+    renderTestingRequirements();
+}
+
+function renderTestingRequirements() {
+    if (typeof TESTING_REQUIREMENTS === "undefined") return;
+    const selectEl = document.getElementById("reqRankPreviewSelect");
+    const rankKey = selectEl ? selectEl.value : appState.settings.rankId;
+    const data = TESTING_REQUIREMENTS[rankKey];
+    if (!data) return;
+
+    const metaEl = document.getElementById("req-meta-container");
+    const listEl = document.getElementById("req-checklist-container");
+    const badgeEl = document.getElementById("req-progress-badge");
+
+    metaEl.innerHTML = `
+        <strong>Testing For: ${data.nextRank}</strong>
+        <div class="req-fee">Testing Fee: ${data.fee}</div>
+        ${data.notes ? `<div class="req-note">${data.notes}</div>` : ""}
+    `;
+
+    const checkedMap = appState.study.checkedReqs || {};
+    let doneCount = 0;
+
+    listEl.innerHTML = data.items.map(item => {
+        const isChecked = !!checkedMap[item.id];
+        if (isChecked) doneCount++;
+        return `
+            <label class="req-item ${isChecked ? 'checked' : ''}">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleReqCheck('${item.id}')">
+                <div class="req-item-body">
+                    <span class="req-item-cat">${item.cat}</span>
+                    <span class="req-item-text">${item.text}</span>
+                </div>
+            </label>
+        `;
+    }).join("");
+
+    if (badgeEl) {
+        badgeEl.innerText = `${doneCount}/${data.items.length} Ready`;
+    }
+}
+
 function renderUI() {
     const ui = appState.uiState;
     const pool = appState.activePool;
@@ -1497,7 +1608,7 @@ function switchView(targetViewId) {
     if (subheaderEl) {
         subheaderEl.innerText = VIEW_TITLES[targetViewId] || "";
     }
-    if (targetViewId === 'metrics') renderUI();
+    if (targetViewId === 'metrics') { renderTestingRequirements(); renderUI(); }
 }
 
 // --- iOS Install Detection ---
