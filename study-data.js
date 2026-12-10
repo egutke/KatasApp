@@ -234,7 +234,7 @@ const STUDY_DATABASE = {
       rank: "b1",
       cat: "History & Lineage",
       q: "In what year did Master Gichin Funakoshi change the meaning of 'karate' from 'Chinese hand' to 'empty hand'?",
-      a: "1936",
+      a: "1937",
       distractors: ["1922", "1959", "1963"],
       isBBExam: true
     },
@@ -242,18 +242,18 @@ const STUDY_DATABASE = {
       id: "f_usa_intro", subType: "person_year",
       rank: "b1",
       cat: "History & Lineage",
-      q: "Who introduced Yoshukai Karate to the U.S.A. and in what year?",
-      a: "Shihan Hiroaki Toyama in 1971",
-      distractors: ["Grandmaster Yamamoto in 1963", "Shihan Mike Culbreth in 1975", "Dr. Chitose in 1959"],
+      q: "Who brought Yoshukai Karate to the U.S.A. and in what year?",
+      a: "Master Yuki Koda in 1969",
+      distractors: ["Shihan Hiroaki Toyama in 1971", "Grandmaster Yamamoto in 1963", "Shihan Mike Culbreth in 1975"],
       isBBExam: true
     },
     {
       id: "f_wykko_active_year", subType: "year",
       rank: "b1",
       cat: "History & Lineage",
-      q: "In what year did the World Yoshukai Karate Kobudo Organization (WYKKO) become active?",
-      a: "1999",
-      distractors: ["1963", "1971", "1986"],
+      q: "In what year did Shihan Toyama and Shihan Culbreth found the World Yoshukai Karate Kobudo Organization (WYKKO)?",
+      a: "2000",
+      distractors: ["1963", "1969", "1999"],
       isBBExam: true
     },
 
@@ -288,14 +288,14 @@ const STUDY_DATABASE = {
       id: "f_patch_elements",
       rank: "10",
       cat: "Philosophy & Precepts",
-      q: "What three elements make up the Yoshukai Patch?",
-      a: "The Japanese flag, the word Yoshukai, and Yata-No-Kagami (the mirror reflecting truth, goodness, and beauty)",
+      q: "What symbol does the Yoshukai patch originate from, and what does it represent?",
+      a: "Yata No Kagami ('The National Mirror of Japan'), which represents truth, goodness, and beauty",
       distractors: [
-        "The rising sun, a globe, and crossed katana",
-        "The kanji for Michi, a white belt, and a cherry blossom",
-        "The Okinawan crest, the word Kobudo, and a dragon"
+        "Rikki Hitatsu ('Make Efforts and You Will Achieve'), representing strength and speed",
+        "Yata No Michi ('The Way of Okinawa'), representing honor, courage, and loyalty",
+        "Kagami No Karate ('The Empty Mirror'), representing patience and humility"
       ],
-      isBBExam: false
+      isBBExam: true
     },
     {
       id: "f_precept_1",
@@ -371,8 +371,8 @@ const STUDY_DATABASE = {
       rank: "10",
       cat: "Kanji Recognition",
       q: "What is the English meaning of the Japanese kanji: 道 ?",
-      a: "Michi / Do ('The Way')",
-      distractors: ["Nin ('Patience')", "Karate ('Empty Hand')", "Yoshukai ('Strive for Excellence')"],
+      a: "Michi ('The way or path')",
+      distractors: ["Nin ('Patience')", "Karate ('Open Hand')", "Yoshukai ('Strive for Excellence')"],
       isBBExam: true
     },
     {
@@ -380,8 +380,8 @@ const STUDY_DATABASE = {
       rank: "b1",
       cat: "Kanji Recognition",
       q: "What is the English meaning of the Japanese kanji: 忍 ?",
-      a: "Nin / Shinobi ('Patience' / 'Endurance')",
-      distractors: ["Michi ('The Way')", "Karate ('Empty Hand')", "Rikihittatsu ('Make Effort, You Will Achieve')"],
+      a: "Nin ('Patience')",
+      distractors: ["Michi ('The way or path')", "Karate ('Open Hand')", "Rikki Hitatsu ('Make efforts and you will achieve.')"],
       isBBExam: true
     },
     {
@@ -389,17 +389,17 @@ const STUDY_DATABASE = {
       rank: "10",
       cat: "Kanji Recognition",
       q: "What is the English meaning of the Japanese kanji: 空手 ?",
-      a: "Karate ('Empty Hand')",
-      distractors: ["Yoshukai ('Strive for Excellence')", "Michi ('The Way')", "Kobudo ('Weapons')"],
+      a: "Karate ('Open Hand' / 'Empty Hand')",
+      distractors: ["Yoshukai ('Strive for Excellence')", "Michi ('The way or path')", "Kobudo ('Weapons')"],
       isBBExam: true
     },
     {
       id: "f_kanji_rikihittatsu",
       rank: "b1",
       cat: "Kanji Recognition",
-      q: "What is the English meaning of the calligraphic kanji: 力必達 (Rikihittatsu)?",
-      a: "Make Effort, You Will Achieve",
-      distractors: ["Strive for Excellence", "The Way of Empty Hand", "Patience and Perseverance"],
+      q: "What is the English meaning of the calligraphic kanji: 力必達 (Rikki Hitatsu)?",
+      a: "Make efforts and you will achieve.",
+      distractors: ["Strive for Excellence", "The way or path", "Patience and Perseverance"],
       isBBExam: true
     },
 
@@ -640,12 +640,25 @@ const STUDY_DATABASE = {
       id: "f_general_styles",
       rank: "b1",
       cat: "History & Lineage",
-      q: "On the Black Belt Practice Exam, what are 5 major styles of karate (including Yoshukai's root style)?",
-      a: "Yoshukai, Chito-Ryu, Shotokan, Goju-Ryu, Shito-Ryu (also Wado-Ryu, Isshin-Ryu, Kyokushin)",
+      q: "According to the Black Belt Study Guide, what are five styles of Karate?",
+      a: "Yoshukai, Chito-Ryu, Shotokan, Goju-Ryu, and Isshin-Ryu",
       distractors: [
-        "Judo, Aikido, Kendo, Jiu-Jitsu, Taekwondo",
-        "Boxing, Wrestling, Muay Thai, Krav Maga, Capoeira",
-        "Bo, Sai, Tonfa, Kama, Nunchaku"
+        "Karate, Sumo, Jujitsu, Judo, and Aikido",
+        "Taekwondo, Kung Fu, Muay Thai, Krav Maga, and Capoeira",
+        "Bo, Sai, Tonfa, Kama, and Nunchaku"
+      ],
+      isBBExam: true
+    },
+    {
+      id: "f_martial_arts_styles",
+      rank: "b1",
+      cat: "History & Lineage",
+      q: "According to the Black Belt Study Guide, what are five styles of martial arts?",
+      a: "Karate, Sumo, Jujitsu, Judo, and Aikido",
+      distractors: [
+        "Yoshukai, Chito-Ryu, Shotokan, Goju-Ryu, and Isshin-Ryu",
+        "Boxing, Wrestling, Fencing, Archery, and Kendo",
+        "Kihon, Kata, Kumite, Kobudo, and Tameshiwari"
       ],
       isBBExam: true
     }
