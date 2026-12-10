@@ -302,6 +302,7 @@
             font-size: 0.68rem; text-transform: uppercase; letter-spacing: 0.8px;
             color: var(--accent); font-weight: 800; display: block; margin-bottom: 2px;
         }
+        .req-subline { display: block; padding: 1px 0; }
         .req-item.checked .req-item-text { text-decoration: line-through; opacity: 0.55; }
 
         /* --- App Version Text --- */
@@ -681,7 +682,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.12";
+const APP_VERSION = "2.13";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -1532,7 +1533,7 @@ function renderTestingRequirements() {
                 <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleReqCheck('${item.id}')">
                 <div class="req-item-body">
                     <span class="req-item-cat">${item.cat}</span>
-                    <span class="req-item-text">${item.text}</span>
+                    <span class="req-item-text">${item.text.split("\n").map(line => `<span class="req-subline">${line}</span>`).join("")}</span>
                 </div>
             </label>
         `;

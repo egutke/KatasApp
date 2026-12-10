@@ -664,7 +664,7 @@ const TESTING_REQUIREMENTS = {
       { id: "req10_basics", cat: "Basics", text: "Basic Punches, Blocks, Kicks (25 each; front & back legs)" },
       { id: "req10_sparring", cat: "Sparring", text: "Sparring (Japanese style)" },
       { id: "req10_kumite", cat: "Ippon Kumite", text: "Ippon Kumite #1" },
-      { id: "req10_break", cat: "Breaking", text: "1 hand technique & 1 foot technique" },
+      { id: "req10_break", cat: "Breaking", text: "1 hand technique\n1 foot technique" },
       { id: "req10_comb1", cat: "Combinations", text: "Front kick, spinning round kick using same foot" },
       { id: "req10_comb2", cat: "Combinations", text: "Front leg round kick, spinning sidekick" },
       { id: "req10_comb3", cat: "Combinations", text: "Twisting reverse punch" },
@@ -692,7 +692,7 @@ const TESTING_REQUIREMENTS = {
       { id: "req7_kata1", cat: "Kata", text: "Kihon Kata Yondan" },
       { id: "req7_kata2", cat: "Kata", text: "Zen Shin Kotai" },
       { id: "req7_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 3" },
-      { id: "req7_break", cat: "Breaking", text: "1 foot, 1 hand, and Flying Side Kick or Double Jump Front Kick" },
+      { id: "req7_break", cat: "Breaking", text: "1 foot technique\n1 hand technique\nFlying Side Kick or Double Jump Front Kick" },
       { id: "req7_comb1", cat: "Combinations", text: "Sliding forward back fist, reverse punch, round kick" },
       { id: "req7_comb2", cat: "Combinations", text: "Slow-motion spinning sidekick, without putting foot down side kick again, face opposite direction down block" }
     ]
@@ -705,7 +705,7 @@ const TESTING_REQUIREMENTS = {
       { id: "req6_kata1", cat: "Kata", text: "Shihohai" },
       { id: "req6_wpn1", cat: "Weapons", text: "Nunchaku — Kihon Kata" },
       { id: "req6_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 4" },
-      { id: "req6_break", cat: "Breaking", text: "2 boards Side Kick, 1 Hand technique, Double Jump Front Kick" },
+      { id: "req6_break", cat: "Breaking", text: "2 boards Side Kick\n1 hand technique\nDouble Jump Front Kick" },
       { id: "req6_comb1", cat: "Combinations", text: "Front foot round kick, same foot skip side kick, back fist, reverse punch" },
       { id: "req6_comb2", cat: "Combinations", text: "Slow-motion 4 round kicks in all 4 directions without putting foot down, end with down block, reverse punch" }
     ]
@@ -718,7 +718,7 @@ const TESTING_REQUIREMENTS = {
       { id: "req5_kata1", cat: "Kata", text: "Seisan" },
       { id: "req5_wpn1", cat: "Weapons", text: "Nunchaku — Kihon Kata & Kihon Kata Shodan" },
       { id: "req5_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 5" },
-      { id: "req5_break", cat: "Breaking", text: "2 boards Side Kick, 1 Hand technique, Spinning Back Kick" },
+      { id: "req5_break", cat: "Breaking", text: "2 boards Side Kick\n1 hand technique\nSpinning Back Kick" },
       { id: "req5_comb1", cat: "Combinations", text: "Slow-motion front kick, round kick, and side kick using back leg (double kicks without putting foot down)" },
       { id: "req5_comb2", cat: "Combinations", text: "Knee block, back fist, reverse punch, front kick, and double jump front kick" }
     ]
@@ -730,7 +730,7 @@ const TESTING_REQUIREMENTS = {
     items: [
       { id: "req4_wpn1", cat: "Weapons", text: "Bo Kata — Shodan" },
       { id: "req4_sd", cat: "Self Defense", text: "5 Self Defense Techniques" },
-      { id: "req4_break", cat: "Breaking", text: "Spinning Back Side Kick (1 board), Side Kick (2 boards), 1 hand technique" },
+      { id: "req4_break", cat: "Breaking", text: "Spinning Back Side Kick (1 board)\nSide Kick (2 boards)\n1 hand technique" },
       { id: "req4_comb1", cat: "Combinations", text: "Front kick back to same position, 360° spinning hook kick put foot down, same foot round kick" },
       { id: "req4_comb2", cat: "Combinations", text: "Sliding 45° backward, down block, back fist, reverse punch, same hand ridge hand, spinning hook kick" }
     ]
@@ -744,7 +744,7 @@ const TESTING_REQUIREMENTS = {
       { id: "req3_wpn1", cat: "Weapons", text: "Bo Kata — Shodan & Nidan" },
       { id: "req3_wpn2", cat: "Weapons", text: "Sai Kata — Zen Shin Kotai" },
       { id: "req3_sd", cat: "Self Defense", text: "5 Self Defense Techniques" },
-      { id: "req3_break", cat: "Breaking", text: "Side Kick (2 boards), Spinning Back Hook Kick, 1 hand technique, Flying Side Kick or Double Jump Front Kick" },
+      { id: "req3_break", cat: "Breaking", text: "Side Kick (2 boards)\nSpinning Back Hook Kick\n1 hand technique\nFlying Side Kick or Double Jump Front Kick" },
       { id: "req3_comb1", cat: "Combinations", text: "Sliding forward 45°, outside center block, same hand back fist, reverse punch, spinning hook kick without putting foot down round kick" },
       { id: "req3_comb2", cat: "Combinations", text: "Back leg round kick, jump spinning crescent kick, back fist, reverse punch" }
     ]
@@ -758,7 +758,7 @@ const TESTING_REQUIREMENTS = {
       { id: "req2_wpn1", cat: "Weapons", text: "Bo Kata — Shodan, Nidan, & Sandan" },
       { id: "req2_wpn2", cat: "Weapons", text: "Sai Kata — Zen Shin Kotai & Shiho Hai" },
       { id: "req2_sd", cat: "Self Defense", text: "5 Self Defense Techniques" },
-      { id: "req2_break", cat: "Breaking", text: "Side Kick (2 boards), Spinning Back Kick, Flying Side or Double Jump Front Kick, 1 Hand Technique" },
+      { id: "req2_break", cat: "Breaking", text: "Side Kick (2 boards)\nSpinning Back Kick\nFlying Side Kick or Double Jump Front Kick\n1 hand technique" },
       { id: "req2_comb1", cat: "Combinations", text: "Sliding forward 45°, outside center block, same hand back fist, reverse punch, spinning hook kick without putting foot down round kick" },
       { id: "req2_comb2", cat: "Combinations", text: "Back leg round kick, jump spinning crescent kick, back fist, reverse punch" }
     ]
@@ -771,7 +771,7 @@ const TESTING_REQUIREMENTS = {
       { id: "req1_kata", cat: "Kata", text: "All Open-Hand Katas thru Rohai Sho" },
       { id: "req1_wpn", cat: "Weapons", text: "3 Bo Katas, 3 Nunchaku Katas, and 3 Sai Katas" },
       { id: "req1_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 5" },
-      { id: "req1_break", cat: "Breaking", text: "2 hand techniques, 1 Stationary Kick (2 boards), Spinning Back Hook Kick, & Double Jump Front Kick" },
+      { id: "req1_break", cat: "Breaking", text: "2 hand techniques\n1 Stationary Kick (2 boards)\nSpinning Back Hook Kick\nDouble Jump Front Kick" },
       { id: "req1_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
       { id: "req1_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" },
       { id: "req1_exam", cat: "Written & Gear", text: "Written Black Belt Exam + Dress Suit, Hakama, Tonfa & Katana" }
@@ -785,7 +785,7 @@ const TESTING_REQUIREMENTS = {
       { id: "reqb1_kata", cat: "Kata", text: "Open-Hand: Rohai Dai, Tenshin, Mugen, Bassai, Chinto" },
       { id: "reqb1_wpn1", cat: "Weapons", text: "Sai Kata — Rohai Dai, Mugen, and Bassai" },
       { id: "reqb1_wpn2", cat: "Weapons", text: "Bo Kata — Shounnokon" },
-      { id: "reqb1_break", cat: "Breaking", text: "2 Stationary Kicks (2 boards), 1 Spinning Kick, 1 Jump Kick, 1 Fist" },
+      { id: "reqb1_break", cat: "Breaking", text: "2 Stationary Kicks (2 boards)\n1 Spinning Kick\n1 Jump Kick\n1 Fist" },
       { id: "reqb1_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
       { id: "reqb1_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" }
     ]
@@ -799,7 +799,7 @@ const TESTING_REQUIREMENTS = {
       { id: "reqb2_wpn1", cat: "Weapons", text: "Sai — Yosei No Kata Sai & Sai tai Bo (1 thru 5)" },
       { id: "reqb2_wpn2", cat: "Weapons", text: "Nunchaku — Yo Shu Dai" },
       { id: "reqb2_wpn3", cat: "Weapons", text: "Tonfa — Tensho" },
-      { id: "reqb2_break", cat: "Breaking", text: "3 Kicks (1 double board) & 2 Hand Techniques" },
+      { id: "reqb2_break", cat: "Breaking", text: "3 Kicks (1 double board)\n2 hand techniques" },
       { id: "reqb2_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
       { id: "reqb2_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" }
     ]
@@ -813,7 +813,7 @@ const TESTING_REQUIREMENTS = {
       { id: "reqb3_wpn1", cat: "Weapons", text: "Bo — Bo tai Bo" },
       { id: "reqb3_wpn2", cat: "Weapons", text: "Iai — Samurai Sword (1 thru 8)" },
       { id: "reqb3_wpn3", cat: "Weapons", text: "Sai — Sai tai Bo (1 thru 6)" },
-      { id: "reqb3_break", cat: "Breaking", text: "3 Kicks (1 double board) & 2 Hand Techniques" },
+      { id: "reqb3_break", cat: "Breaking", text: "3 Kicks (1 double board)\n2 hand techniques" },
       { id: "reqb3_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
       { id: "reqb3_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" }
     ]
