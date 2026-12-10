@@ -44,9 +44,22 @@
 
         .app-container { max-width: 480px; margin: 0 auto; padding: 16px; }
 
-        header { text-align: center; padding: 16px 0 8px 0; }
+        header { text-align: center; padding: 16px 0 10px 0; }
         header h1 { color: var(--accent); font-size: 3.4rem; font-weight: bold; letter-spacing: 4px; margin-bottom: 2px; line-height: 1.1; }
         header p { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
+        header .section-subheader {
+            display: inline-block;
+            margin-top: 8px;
+            padding: 3px 14px;
+            border-radius: 20px;
+            background-color: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            color: var(--text-main);
+            font-size: 0.78rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1.5px;
+        }
 
         /* --- Panel Router Engine --- */
         .view-panel { display: none; }
@@ -277,6 +290,7 @@
     <header>
         <h1>養秀会</h1>
         <p>Strive for Excellence!</p>
+        <div id="section-subheader" class="section-subheader">Kata Trainer</div>
     </header>
 
     <!-- ==================== VIEW 1: KATA TRAINER ==================== -->
@@ -335,7 +349,7 @@
                 </div>
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted);">
-                <span id="fcDeckProgress">0 cards in deck</span>
+                <span id="fcDeckProgress">0 items in drill</span>
                 <span id="fcStreakDisplay" style="color: var(--success); font-weight: bold;">Score: 0/0</span>
                 <button class="btn-text" onclick="resetFlashcardDeck()">Reshuffle</button>
             </div>
@@ -347,7 +361,7 @@
                 <div id="fc-front-text" class="fc-main-text" style="margin: 6px 0;">Loading...</div>
             </div>
             <div class="mc-options" id="fc-options-container"></div>
-            <button class="btn" id="fc-next-btn" onclick="nextFlashcard()" style="display: none; margin-top: 16px;">Next Card</button>
+            <button class="btn" id="fc-next-btn" onclick="nextFlashcard()" style="display: none; margin-top: 16px;">Next Question</button>
         </div>
 
         <div class="version-text app-version-display"></div>
@@ -563,7 +577,7 @@
     </button>
     <button class="nav-item" id="nav-flashcards" onclick="switchView('flashcards')">
         <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
-        Cards
+        Study
     </button>
     <button class="nav-item" id="nav-quiz" onclick="switchView('quiz')">
         <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8.29 13.29a.996.996 0 0 1-1.41 0L5.71 12.7a.996.996 0 1 1 1.41-1.41L10 14.17l6.88-6.88a.996.996 0 1 1 1.41 1.41l-7.58 7.59z"/></svg>
@@ -611,7 +625,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.03";
+const APP_VERSION = "2.05";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -1058,15 +1072,15 @@ function renderFlashcard() {
     optionsContainer.innerHTML = "";
 
     if (fcDeck.length === 0) {
-        progressEl.innerText = "0 cards";
-        frontEl.innerText = "No cards match this filter.";
+        progressEl.innerText = "0 items";
+        frontEl.innerText = "No study items match this filter.";
         kanjiEl.style.display = "none";
         return;
     }
 
     const card = fcDeck[fcIndex];
     const allItems = getAllNormalizedStudyItems();
-    progressEl.innerText = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+    progressEl.innerText = `Item ${fcIndex + 1} of ${fcDeck.length}`;
 
     kanjiEl.style.display = "none";
     frontEl.classList.remove("question-sized");
@@ -1126,7 +1140,7 @@ function selectFlashcardAnswer(selectedIdx, selectedText, correctAnswer, card) {
     saveState();
 
     const nextBtn = document.getElementById("fc-next-btn");
-    nextBtn.innerText = (fcIndex + 1 >= fcDeck.length) ? "Reshuffle & Restart Deck" : "Next Card";
+    nextBtn.innerText = (fcIndex + 1 >= fcDeck.length) ? "Reshuffle & Restart Drill" : "Next Question";
     nextBtn.style.display = "block";
 }
 
@@ -1465,11 +1479,23 @@ function renderUI() {
     }
 }
 
+const VIEW_TITLES = {
+    train: "Kata Trainer",
+    flashcards: "Knowledge Drill",
+    quiz: "Practice Test",
+    metrics: "Training Data & Stats",
+    settings: "Settings"
+};
+
 function switchView(targetViewId) {
     document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
     document.getElementById(`view-${targetViewId}`).classList.add('active');
     document.getElementById(`nav-${targetViewId}`).classList.add('active');
+    const subheaderEl = document.getElementById('section-subheader');
+    if (subheaderEl) {
+        subheaderEl.innerText = VIEW_TITLES[targetViewId] || "";
+    }
     if (targetViewId === 'metrics') renderUI();
 }
 
