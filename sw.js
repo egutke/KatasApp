@@ -1,4 +1,4 @@
-const CACHE_NAME = 'yoshukai-app-v2.16';
+const CACHE_NAME = 'yoshukai-app-v2.17';
 const ASSETS_TO_CACHE = [
   './index.html',
   './study-data.js',

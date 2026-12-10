@@ -252,8 +252,8 @@ const STUDY_DATABASE = {
       rank: "b1",
       cat: "History & Lineage",
       q: "In what year did the World Yoshukai Karate Kobudo Organization (WYKKO) become active?",
-      a: "1986",
-      distractors: ["1963", "1971", "1992"],
+      a: "1999",
+      distractors: ["1963", "1971", "1986"],
       isBBExam: true
     },
 
@@ -576,24 +576,24 @@ const STUDY_DATABASE = {
       rank: "1",
       cat: "Rank & Testing",
       q: "What weapons katas are required when testing from 1st KYU to 1st Degree Black Belt?",
-      a: "3 Bo Katas, 3 Nunchaku Katas, and 3 Sai Katas",
+      a: "Bo: Kihon Shodan, Nidan, Sandan | Nunchaku: Kihon Kata, Kihon Shodan, Yoshu | Sai: Zen Shin Kotai, Shihohai, Rohai Sho",
       distractors: [
-        "Shounnokon Bo, Yoshu Dai Nunchaku, and Tensho Tonfa",
-        "2 Bo Katas and 2 Nunchaku Katas only",
-        "Bo tai Bo and Iai Samurai Sword 1–8"
+        "Bo: Shounnokon | Sai: Rohai Dai, Mugen, Bassai | Nunchaku: Yoshu Dai",
+        "Bo: Bo tai Bo | Sai: Yosei No Sai & Sai tai Bo (1–5) | Tonfa: Tensho",
+        "Bo: Kihon Shodan & Nidan | Nunchaku: Kihon Kata only | Sai: Zen Shin Kotai"
       ],
-      isBBExam: false
+      isBBExam: true
     },
     {
       id: "f_req_1dan_gear",
       rank: "1",
       cat: "Rank & Testing",
       q: "According to the Black Belt Practice Exam, what attire and weapons are required as a Yoshukai Black Belt?",
-      a: "Uniformed dress suit (with Yoshukai tie & suit patch), hakama, tonfa, and katana",
+      a: "Attire: Uniform, dress suit with tie & patch, hakama | Weapons: Nunchaku, Bo, and Sai",
       distractors: [
-        "Black gi, bo staff, and nunchaku only",
-        "White gi, red obi, and sai only",
-        "Dress suit and shinai only"
+        "Attire: Black gi and red obi | Weapons: Tonfa, Katana, and Kama",
+        "Attire: Dress suit only | Weapons: Shinai, Bo, and Tonfa",
+        "Attire: White gi and hakama only | Weapons: Katana and Sai"
       ],
       isBBExam: true
     },
@@ -769,12 +769,12 @@ const TESTING_REQUIREMENTS = {
     notes: "Written Black Belt Exam (30 min) + dress suit, hakama, tonfa, and katana required.",
     items: [
       { id: "req1_kata", cat: "Kata", text: "All Open-Hand Katas thru Rohai Sho" },
-      { id: "req1_wpn", cat: "Weapons", text: "3 Bo Katas, 3 Nunchaku Katas, and 3 Sai Katas" },
+      { id: "req1_wpn", cat: "Weapons", text: "Bo: Kihon Shodan, Nidan, Sandan\nNunchaku: Kihon Kata, Kihon Shodan, Yoshu\nSai: Zen Shin Kotai, Shihohai, Rohai Sho" },
       { id: "req1_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 5" },
       { id: "req1_break", cat: "Breaking", text: "2 hand techniques\nspinning back hook kick\ndouble jump front kick\n1 stationary kick (2 boards)" },
       { id: "req1_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
       { id: "req1_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" },
-      { id: "req1_exam", cat: "Written & Gear", text: "Written Black Belt Exam + Dress Suit, Hakama, Tonfa & Katana" }
+      { id: "req1_exam", cat: "Written & Gear", text: "Written Black Belt Exam + Uniform, Dress Suit (with Tie & Patch), Hakama, Nunchaku, Bo & Sai" }
     ]
   },
   "b1": {
