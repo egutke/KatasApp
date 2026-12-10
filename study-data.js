@@ -663,7 +663,8 @@ const TESTING_REQUIREMENTS = {
       { id: "req10_kata2", cat: "Kata", text: "Kihon Kata Shodan" },
       { id: "req10_basics", cat: "Basics", text: "Basic Punches, Blocks, Kicks (25 each; front & back legs) & Basic Stances" },
       { id: "req10_hand", cat: "Basics", text: "5 Basic hand, elbow, & knee techniques" },
-      { id: "req10_kumite", cat: "Sparring", text: "Ippon Kumite #1 & Japanese-style sparring" },
+      { id: "req10_sparring", cat: "Sparring", text: "Sparring (Japanese style)" },
+      { id: "req10_kumite", cat: "Ippon Kumite", text: "Ippon Kumite #1" },
       { id: "req10_break", cat: "Breaking", text: "1 hand technique & 1 foot technique" },
       { id: "req10_comb1", cat: "Combinations", text: "Front kick, spinning round kick using same foot" },
       { id: "req10_comb2", cat: "Combinations", text: "Front leg round kick, spinning sidekick" },
@@ -678,7 +679,7 @@ const TESTING_REQUIREMENTS = {
     items: [
       { id: "req8_kata1", cat: "Kata", text: "Kihon Kata Nidan" },
       { id: "req8_kata2", cat: "Kata", text: "Kihon Kata Sandan" },
-      { id: "req8_kumite", cat: "Sparring", text: "Ippon Kumite 1 & 2" },
+      { id: "req8_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 & 2" },
       { id: "req8_break", cat: "Breaking", text: "2-Foot Techniques" },
       { id: "req8_comb1", cat: "Combinations", text: "Front leg front kick, back leg front kick, step forward reverse punch" },
       { id: "req8_comb2", cat: "Combinations", text: "Back leg round kick, skip sidekick, back fist" }
@@ -691,7 +692,7 @@ const TESTING_REQUIREMENTS = {
     items: [
       { id: "req7_kata1", cat: "Kata", text: "Kihon Kata Yondan" },
       { id: "req7_kata2", cat: "Kata", text: "Zen Shin Kotai" },
-      { id: "req7_kumite", cat: "Sparring", text: "Ippon Kumite 1 thru 3" },
+      { id: "req7_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 3" },
       { id: "req7_break", cat: "Breaking", text: "1 foot, 1 hand, and Flying Side Kick or Double Jump Front Kick" },
       { id: "req7_comb1", cat: "Combinations", text: "Sliding forward back fist, reverse punch, round kick" },
       { id: "req7_comb2", cat: "Combinations", text: "Slow-motion spinning sidekick, without putting foot down side kick again, face opposite direction down block" }
@@ -704,7 +705,7 @@ const TESTING_REQUIREMENTS = {
     items: [
       { id: "req6_kata1", cat: "Kata", text: "Shihohai" },
       { id: "req6_wpn1", cat: "Weapons", text: "Nunchaku — Kihon Kata" },
-      { id: "req6_kumite", cat: "Sparring", text: "Ippon Kumite 1 thru 4" },
+      { id: "req6_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 4" },
       { id: "req6_break", cat: "Breaking", text: "2 boards Side Kick, 1 Hand technique, Double Jump Front Kick" },
       { id: "req6_comb1", cat: "Combinations", text: "Front foot round kick, same foot skip side kick, back fist, reverse punch" },
       { id: "req6_comb2", cat: "Combinations", text: "Slow-motion 4 round kicks in all 4 directions without putting foot down, end with down block, reverse punch" }
@@ -717,7 +718,7 @@ const TESTING_REQUIREMENTS = {
     items: [
       { id: "req5_kata1", cat: "Kata", text: "Seisan" },
       { id: "req5_wpn1", cat: "Weapons", text: "Nunchaku — Kihon Kata & Kihon Kata Shodan" },
-      { id: "req5_kumite", cat: "Sparring", text: "Ippon Kumite 1 thru 5" },
+      { id: "req5_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 5" },
       { id: "req5_break", cat: "Breaking", text: "2 boards Side Kick, 1 Hand technique, Spinning Back Kick" },
       { id: "req5_comb1", cat: "Combinations", text: "Slow-motion front kick, round kick, and side kick using back leg (double kicks without putting foot down)" },
       { id: "req5_comb2", cat: "Combinations", text: "Knee block, back fist, reverse punch, front kick, and double jump front kick" }
@@ -770,7 +771,7 @@ const TESTING_REQUIREMENTS = {
     items: [
       { id: "req1_kata", cat: "Kata", text: "All Open-Hand Katas thru Rohai Sho" },
       { id: "req1_wpn", cat: "Weapons", text: "3 Bo Katas, 3 Nunchaku Katas, and 3 Sai Katas" },
-      { id: "req1_kumite", cat: "Sparring", text: "Ippon Kumite 1 thru 5" },
+      { id: "req1_kumite", cat: "Ippon Kumite", text: "Ippon Kumite 1 thru 5" },
       { id: "req1_break", cat: "Breaking", text: "2 hand techniques, 1 Stationary Kick (2 boards), Spinning Back Hook Kick, & Double Jump Front Kick" },
       { id: "req1_sd", cat: "Self Defense", text: "5 Sets of Self Defense — continuous with 2 attackers" },
       { id: "req1_comb", cat: "Combinations", text: "5 Sets of Combinations with 5 different techniques (1 spinning back or jump kick in each)" },
