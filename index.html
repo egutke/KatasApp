@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>Kata Randomizer & Sequencer</title>
+    <title>Yoshukai Karate & Study Trainer</title>
     
     <!-- PWA Links -->
     <link rel="manifest" href="manifest.json">
@@ -23,6 +23,8 @@
             --bg-card: #2a2a32;
             --accent: #ff4757;
             --accent-hover: #ff6b81;
+            --success: #2ed573;
+            --warning: #ffa502;
             --text-main: #ffffff;
             --text-muted: #a4b0be;
             --border-radius: 12px;
@@ -42,9 +44,9 @@
 
         .app-container { max-width: 480px; margin: 0 auto; padding: 16px; }
 
-        header { text-align: center; padding: 20px 0 10px 0; }
-        header h1 { color: var(--accent); font-size: 4rem; font-weight: bold; letter-spacing: 4px; margin-bottom: 5px; }
-        header p { color: var(--text-muted); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 4px; }
+        header { text-align: center; padding: 16px 0 8px 0; }
+        header h1 { color: var(--accent); font-size: 3.4rem; font-weight: bold; letter-spacing: 4px; margin-bottom: 2px; line-height: 1.1; }
+        header p { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
 
         /* --- Panel Router Engine --- */
         .view-panel { display: none; }
@@ -54,141 +56,216 @@
         .card {
             background-color: var(--bg-surface);
             border-radius: var(--border-radius);
-            padding: 20px; margin-bottom: 16px;
+            padding: 18px; margin-bottom: 14px;
             box-shadow: 0 4px 15px rgba(0,0,0,0.4);
-            border: 1px solid rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.04);
         }
 
         .card-header-flex {
             display: flex; justify-content: space-between; align-items: baseline;
-            border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 16px; padding-bottom: 8px;
+            border-bottom: 1px solid rgba(255,255,255,0.08); margin-bottom: 14px; padding-bottom: 8px;
         }
 
         .card-title {
-            font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;
+            font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px;
             color: var(--text-muted); font-weight: bold;
         }
         
         .card-title.standalone {
-            margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;
+            margin-bottom: 14px; border-bottom: 1px solid rgba(255,255,255,0.08); padding-bottom: 8px;
         }
 
         .btn-text {
-            background: none; border: none; color: var(--accent); font-size: 0.8rem;
+            background: none; border: none; color: var(--accent); font-size: 0.78rem;
             text-transform: uppercase; font-weight: bold; cursor: pointer; letter-spacing: 1px; padding: 4px;
         }
         .btn-text:active { color: var(--accent-hover); }
 
-        /* --- Display Engine Box --- */
+        /* --- Display Engine Box (Kata) --- */
         .display-box {
-            text-align: center; padding: 45px 20px;
+            text-align: center; padding: 42px 20px;
             background: linear-gradient(145deg, var(--bg-surface), var(--bg-card));
-            min-height: 180px; display: flex; flex-direction: column;
+            min-height: 175px; display: flex; flex-direction: column;
             justify-content: center; align-items: center;
         }
-        .kata-name { font-size: 2rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; line-height: 1.2; }
-        .kata-type { background-color: rgba(255, 71, 87, 0.15); color: var(--accent); padding: 4px 14px; border-radius: 20px; font-size: 0.8rem; font-weight: bold; text-transform: uppercase; }
+        .kata-name { font-size: 1.9rem; font-weight: 800; color: var(--text-main); margin-bottom: 10px; line-height: 1.2; }
+        .kata-type, .pill-badge {
+            background-color: rgba(255, 71, 87, 0.15); color: var(--accent);
+            padding: 4px 14px; border-radius: 20px; font-size: 0.75rem;
+            font-weight: bold; text-transform: uppercase; letter-spacing: 0.5px;
+            display: inline-block;
+        }
+
+        /* --- Flashcard Box --- */
+        .flashcard-box {
+            text-align: center; padding: 28px 20px;
+            background: linear-gradient(145deg, var(--bg-surface), var(--bg-card));
+            min-height: 230px; display: flex; flex-direction: column;
+            justify-content: space-between; align-items: center;
+            cursor: pointer; user-select: none; position: relative;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+        }
+        .flashcard-box:active { transform: scale(0.99); }
+        .fc-main-text {
+            font-size: 1.65rem; font-weight: 800; color: var(--text-main);
+            line-height: 1.3; margin: 16px 0; word-break: break-word;
+        }
+        .fc-main-text.question-sized { font-size: 1.2rem; font-weight: 700; }
+        .fc-kanji { font-size: 2.2rem; color: var(--accent); margin-bottom: 6px; font-weight: bold; }
+        .fc-sub-hint { font-size: 0.78rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; }
+        .fc-answer-divider { width: 60%; height: 1px; background: rgba(255,255,255,0.12); margin: 8px auto; }
+
+        /* --- Quiz / Practice Test Styling --- */
+        .quiz-header-bar {
+            display: flex; justify-content: space-between; align-items: center;
+            margin-bottom: 12px; font-size: 0.85rem; color: var(--text-muted); font-weight: bold;
+        }
+        .quiz-timer {
+            background-color: rgba(255, 71, 87, 0.15); color: var(--accent);
+            padding: 3px 10px; border-radius: 6px; font-family: monospace; font-size: 0.95rem;
+        }
+        .quiz-question-text {
+            font-size: 1.15rem; font-weight: 700; color: var(--text-main);
+            margin: 12px 0 18px 0; line-height: 1.4;
+        }
+        .mc-options { display: flex; flex-direction: column; gap: 10px; }
+        .mc-option-btn {
+            background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main); padding: 14px 16px; border-radius: 10px;
+            text-align: left; font-size: 0.95rem; font-weight: 600; cursor: pointer;
+            transition: var(--transition); line-height: 1.35;
+        }
+        .mc-option-btn:active:not(:disabled) { transform: scale(0.99); }
+        .mc-option-btn:disabled { cursor: default; }
+        .mc-option-btn.correct {
+            background-color: rgba(46, 213, 115, 0.2); border-color: var(--success); color: #ffffff;
+        }
+        .mc-option-btn.incorrect {
+            background-color: rgba(255, 71, 87, 0.22); border-color: var(--accent); color: #ffffff;
+        }
+        .mc-option-btn.dimmed { opacity: 0.45; }
 
         /* --- Input Controls --- */
         .btn {
             display: block; width: 100%; background-color: var(--accent); color: white;
-            border: none; border-radius: var(--border-radius); padding: 16px;
-            font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: var(--transition);
+            border: none; border-radius: var(--border-radius); padding: 15px;
+            font-size: 1.05rem; font-weight: bold; cursor: pointer; transition: var(--transition);
             text-transform: uppercase; letter-spacing: 0.5px; box-shadow: 0 4px 10px rgba(255, 71, 87, 0.25);
         }
         .btn:active { transform: scale(0.98); background-color: var(--accent-hover); }
 
-        .btn-secondary { background-color: var(--bg-card); color: var(--text-main); border: 1px solid rgba(255,255,255,0.08); padding: 12px; font-size: 0.95rem; box-shadow: none; margin-bottom: 10px; width: 100%; border-radius: var(--border-radius);}
-        .btn-secondary:active { background-color: rgba(255,255,255,0.05); }
+        .btn-secondary {
+            background-color: var(--bg-card); color: var(--text-main);
+            border: 1px solid rgba(255,255,255,0.08); padding: 12px;
+            font-size: 0.92rem; box-shadow: none; margin-bottom: 10px;
+            width: 100%; border-radius: var(--border-radius); cursor: pointer; font-weight: 600;
+        }
+        .btn-secondary:active { background-color: rgba(255,255,255,0.06); }
 
         /* Rating buttons group */
-        .rating-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
-        .btn-rate { background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); color: var(--text-main); padding: 12px; font-weight: 600; border-radius: 8px; cursor: pointer; }
+        .rating-group { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 12px; }
+        .btn-rate {
+            background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.1);
+            color: var(--text-main); padding: 12px 6px; font-weight: 600; border-radius: 8px;
+            cursor: pointer; font-size: 0.9rem;
+        }
         .btn-rate:active { background-color: rgba(255,255,255,0.05); }
-        
-        .btn-rate.selected { 
-            background-color: rgba(255, 71, 87, 0.15); 
-            border-color: var(--accent); 
-            color: var(--text-main); 
+        .btn-rate.selected {
+            background-color: rgba(255, 71, 87, 0.18);
+            border-color: var(--accent);
+            color: var(--text-main);
         }
 
+        /* Compact 2-column filter row */
+        .filter-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 12px; }
+
         /* Forms & Toggles */
-        .form-group { margin-bottom: 16px; }
-        .form-group label.dropdown-label { font-size: 0.8rem; color: var(--text-muted); text-transform: uppercase; letter-spacing: 1px; display: block; margin-bottom: 6px; font-weight: bold; }
-        select { background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.1); color: white; padding: 12px; border-radius: 8px; font-size: 1rem; width: 100%; cursor: pointer; font-weight: 600; }
+        .form-group { margin-bottom: 14px; }
+        .form-group:last-child { margin-bottom: 0; }
+        .form-group label.dropdown-label {
+            font-size: 0.75rem; color: var(--text-muted); text-transform: uppercase;
+            letter-spacing: 1px; display: block; margin-bottom: 5px; font-weight: bold;
+        }
+        select {
+            background-color: var(--bg-card); border: 1px solid rgba(255,255,255,0.1);
+            color: white; padding: 10px 12px; border-radius: 8px; font-size: 0.92rem;
+            width: 100%; cursor: pointer; font-weight: 600;
+        }
 
         .toggle-row {
             display: flex; justify-content: space-between; align-items: center;
-            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+            padding: 11px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
         }
         .toggle-row:last-child { border-bottom: none; }
-        .toggle-row label { font-size: 1rem; color: var(--text-main); font-weight: normal; margin: 0; display: flex; align-items: center; width: 100%; cursor: pointer; justify-content: space-between; transition: opacity 0.2s ease; }
-        .toggle-row input[type="checkbox"] { width: 24px; height: 24px; accent-color: var(--accent); }
+        .toggle-row label {
+            font-size: 0.98rem; color: var(--text-main); font-weight: normal; margin: 0;
+            display: flex; align-items: center; width: 100%; cursor: pointer;
+            justify-content: space-between; transition: opacity 0.2s ease;
+        }
+        .toggle-row input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--accent); }
         .toggle-row input[type="checkbox"]:disabled { cursor: not-allowed; }
 
         /* --- Telemetry & History --- */
-        .telemetry-row { display: flex; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.95rem; }
+        .telemetry-row {
+            display: flex; justify-content: space-between; padding: 10px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.05); font-size: 0.92rem;
+        }
         .telemetry-row:last-child { border-bottom: none; }
         .telemetry-label { color: var(--text-muted); }
         .highlight { color: var(--text-main); font-weight: bold; }
 
-        .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 300px; overflow-y: auto; }
-        .history-item { background-color: var(--bg-card); padding: 12px; border-radius: 8px; display: flex; justify-content: space-between; align-items: center; border-left: 4px solid var(--text-muted); font-size: 0.9rem;}
+        .history-list { display: flex; flex-direction: column; gap: 8px; max-height: 260px; overflow-y: auto; }
+        .history-item {
+            background-color: var(--bg-card); padding: 11px 12px; border-radius: 8px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-left: 4px solid var(--text-muted); font-size: 0.88rem;
+        }
         .history-item.rating-1 { border-left-color: #ff4757; }
         .history-item.rating-3 { border-left-color: #ffa502; }
         .history-item.rating-5 { border-left-color: #2ed573; }
 
+        .missed-review-item {
+            background-color: var(--bg-card); padding: 12px; border-radius: 8px;
+            border-left: 4px solid var(--accent); margin-bottom: 8px; font-size: 0.88rem;
+        }
+        .missed-review-item .q-line { font-weight: 700; margin-bottom: 4px; color: var(--text-main); }
+        .missed-review-item .your-ans { color: var(--accent); font-size: 0.82rem; }
+        .missed-review-item .right-ans { color: var(--success); font-size: 0.84rem; font-weight: 600; margin-top: 2px; }
+
         /* --- iOS Install Banner --- */
         .ios-install-banner {
-            position: fixed;
-            bottom: 80px; 
-            left: 16px;
-            right: 16px;
-            background-color: var(--bg-card);
-            border: 1px solid var(--accent);
-            border-radius: var(--border-radius);
-            padding: 16px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.8);
-            z-index: 2000;
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
+            position: fixed; bottom: 80px; left: 16px; right: 16px;
+            background-color: var(--bg-card); border: 1px solid var(--accent);
+            border-radius: var(--border-radius); padding: 16px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.8); z-index: 2000;
+            display: flex; justify-content: space-between; align-items: flex-start;
             animation: viewFadeIn 0.3s ease-out;
         }
         .ios-install-content { font-size: 0.9rem; }
         .ios-install-content strong { color: var(--accent); display: block; margin-bottom: 8px; font-size: 1rem; text-transform: uppercase; letter-spacing: 0.5px; }
         .ios-install-content ol { margin-left: 20px; color: var(--text-muted); line-height: 1.6; }
         .ios-install-content ol b { color: var(--text-main); }
-        .ios-install-close {
-            background: none; border: none; color: var(--text-muted);
-            font-size: 1.2rem; cursor: pointer; padding: 0 0 0 12px; line-height: 1;
-        }
-        .ios-install-close:active { color: var(--accent); }
+        .ios-install-close { background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; padding: 0 0 0 12px; line-height: 1; }
 
-        /* --- Tabbed Matrix Bottom Bar --- */
+        /* --- 5-Tab Bottom Navigation Bar --- */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0; background-color: var(--bg-surface);
-            display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid rgba(255,255,255,0.08);
+            display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255,255,255,0.08);
             z-index: 1000; padding-bottom: env(safe-area-inset-bottom); 
         }
         .nav-item {
-            background: none; border: none; color: var(--text-muted); padding: 14px 0;
-            font-size: 0.8rem; font-weight: 600; cursor: pointer; display: flex; flex-direction: column;
-            align-items: center; gap: 4px; text-transform: uppercase; letter-spacing: 0.5px;
+            background: none; border: none; color: var(--text-muted); padding: 11px 2px;
+            font-size: 0.68rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column;
+            align-items: center; gap: 3px; text-transform: uppercase; letter-spacing: 0.3px;
         }
         .nav-item.active { color: var(--accent); }
-        .nav-item svg { width: 22px; height: 22px; fill: currentColor; }
+        .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
 
         /* --- App Version Text --- */
         .version-text {
-            text-align: center;
-            font-size: 0.7rem;
-            color: var(--text-muted);
-            margin-top: 8px;
-            margin-bottom: 30px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            opacity: 0.6;
+            text-align: center; font-size: 0.7rem; color: var(--text-muted);
+            margin-top: 8px; margin-bottom: 24px; text-transform: uppercase;
+            letter-spacing: 1px; opacity: 0.6;
         }
 
         @keyframes viewFadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -202,6 +279,7 @@
         <p>Strive for Excellence!</p>
     </header>
 
+    <!-- ==================== VIEW 1: KATA TRAINER ==================== -->
     <main id="view-train" class="view-panel active">
         <div class="card display-box">
             <div id="kataDisplay" class="kata-name">Ready?</div>
@@ -215,7 +293,7 @@
                 <button class="btn-rate" id="btn-rate-3" onclick="selectRating(3)">⚠️ OK</button>
                 <button class="btn-rate" id="btn-rate-5" onclick="selectRating(5)">💎 Sharp</button>
             </div>
-            <button class="btn" id="next-button" onclick="submitLogAndNext()" style="display: none; margin-top: 16px;">Next</button>
+            <button class="btn" id="next-button" onclick="submitLogAndNext()" style="display: none; margin-top: 14px;">Next</button>
         </div>
 
         <button class="btn" id="roll-button" onclick="getNextKata()">Hajime!</button>
@@ -223,9 +301,139 @@
         <div class="version-text app-version-display"></div>
     </main>
 
+    <!-- ==================== VIEW 2: FLASHCARDS ==================== -->
+    <section id="view-flashcards" class="view-panel">
+        <div class="card" style="padding: 14px;">
+            <div class="filter-grid">
+                <div class="form-group" style="margin:0;">
+                    <label class="dropdown-label" for="fcDeckFilter">Deck Topic</label>
+                    <select id="fcDeckFilter" onchange="resetFlashcardDeck()">
+                        <option value="all">All Handbook & Exam</option>
+                        <option value="vocab">All Japanese Terms</option>
+                        <option value="facts">All Rules, History & Rank</option>
+                        <option value="Stances">Stances</option>
+                        <option value="Blocks">Blocks</option>
+                        <option value="Strikes & Anatomy">Strikes & Anatomy</option>
+                        <option value="Kicks">Kicks</option>
+                        <option value="Commands & Etiquette">Commands & Etiquette</option>
+                        <option value="Numbers">Counting & Numbers</option>
+                        <option value="Concepts & Titles">Concepts & Titles</option>
+                        <option value="Training & Gear">Training & Gear</option>
+                        <option value="History & Lineage">History & Lineage</option>
+                        <option value="Philosophy & Precepts">Philosophy & Precepts</option>
+                        <option value="Kanji Recognition">Kanji Recognition</option>
+                        <option value="Weapon Origins">Weapon Origins</option>
+                        <option value="Rank & Testing">Rank & Testing</option>
+                    </select>
+                </div>
+                <div class="form-group" style="margin:0;">
+                    <label class="dropdown-label" for="fcDirection">Prompt Side</label>
+                    <select id="fcDirection" onchange="renderFlashcard()">
+                        <option value="jp-en">Japanese / Question → Ans</option>
+                        <option value="en-jp">English → Japanese (Vocab)</option>
+                    </select>
+                </div>
+            </div>
+            <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted);">
+                <span id="fcDeckProgress">0 cards in deck</span>
+                <button class="btn-text" onclick="resetFlashcardDeck()">Reshuffle Deck</button>
+            </div>
+        </div>
+
+        <div class="card flashcard-box" id="flashcard-stage" onclick="flipFlashcard()">
+            <span class="pill-badge" id="fc-category-badge">Category</span>
+            <div id="fc-front-area" style="width: 100%;">
+                <div id="fc-kanji-display" class="fc-kanji" style="display:none;"></div>
+                <div id="fc-front-text" class="fc-main-text">Tap to Start</div>
+            </div>
+            <div id="fc-back-area" style="display: none; width: 100%;">
+                <div class="fc-answer-divider"></div>
+                <div id="fc-back-text" class="fc-main-text" style="color: var(--success); margin: 10px 0;">Answer</div>
+            </div>
+            <div class="fc-sub-hint" id="fc-tap-hint">Tap card to reveal answer</div>
+        </div>
+
+        <div class="card" id="fc-rating-card" style="display: none;">
+            <div class="card-title standalone" style="text-align: center;">How well did you know this?</div>
+            <div class="rating-group" style="margin-top: 0;">
+                <button class="btn-rate" onclick="rateFlashcard(1)">❌ Missed</button>
+                <button class="btn-rate" onclick="rateFlashcard(3)">⚠️ Hard</button>
+                <button class="btn-rate" onclick="rateFlashcard(5)">💎 Got It</button>
+            </div>
+        </div>
+
+        <div class="version-text app-version-display"></div>
+    </section>
+
+    <!-- ==================== VIEW 3: PRACTICE TEST ==================== -->
+    <section id="view-quiz" class="view-panel">
+        <!-- Setup Card -->
+        <div class="card" id="quiz-setup-card">
+            <div class="card-title standalone">Practice Test Setup</div>
+            <div class="form-group">
+                <label class="dropdown-label" for="quizModeSelect">Test Format</label>
+                <select id="quizModeSelect">
+                    <option value="drill10">Quick Drill (10 Questions)</option>
+                    <option value="drill25">Belt Rank Mock Exam (25 Questions)</option>
+                    <option value="bbExam">World Yoshukai Black Belt Exam (30 Min Timer)</option>
+                    <option value="vocabOnly">Japanese Vocabulary Only (20 Questions)</option>
+                    <option value="missedOnly">Review Missed Study Items</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label class="dropdown-label" for="quizTopicSelect">Topic Focus</label>
+                <select id="quizTopicSelect">
+                    <option value="all">All Topics (Respects Belt Rank Setting)</option>
+                    <option value="Stances">Stances</option>
+                    <option value="Blocks">Blocks</option>
+                    <option value="Strikes & Anatomy">Strikes & Anatomy</option>
+                    <option value="Kicks">Kicks</option>
+                    <option value="Commands & Etiquette">Commands & Etiquette</option>
+                    <option value="Numbers">Counting & Numbers</option>
+                    <option value="Concepts & Titles">Concepts & Titles</option>
+                    <option value="Training & Gear">Training & Gear</option>
+                    <option value="History & Lineage">History & Lineage</option>
+                    <option value="Philosophy & Precepts">Philosophy & Precepts</option>
+                    <option value="Kanji Recognition">Kanji Recognition</option>
+                    <option value="Weapon Origins">Weapon Origins</option>
+                    <option value="Rank & Testing">Rank & Testing</option>
+                </select>
+            </div>
+            <button class="btn" onclick="startPracticeTest()">Start Practice Test</button>
+        </div>
+
+        <!-- Active Quiz Card -->
+        <div class="card" id="quiz-active-card" style="display: none;">
+            <div class="quiz-header-bar">
+                <span id="quiz-counter">Question 1 of 10</span>
+                <span id="quiz-timer-badge" class="quiz-timer" style="display: none;">30:00</span>
+                <button class="btn-text" onclick="abortPracticeTest()">Quit</button>
+            </div>
+            <span class="pill-badge" id="quiz-cat-badge">Category</span>
+            <div class="quiz-question-text" id="quiz-question-text">Question text here?</div>
+            <div class="mc-options" id="quiz-options-container"></div>
+            <button class="btn" id="quiz-next-btn" onclick="nextQuizQuestion()" style="display: none; margin-top: 16px;">Next Question</button>
+        </div>
+
+        <!-- Quiz Results Card -->
+        <div class="card" id="quiz-results-card" style="display: none;">
+            <div class="card-title standalone">Test Results</div>
+            <div style="text-align: center; padding: 14px 0 20px 0;">
+                <div id="quiz-score-big" style="font-size: 3rem; font-weight: 800; color: var(--accent);">90%</div>
+                <div id="quiz-score-detail" style="color: var(--text-muted); font-size: 0.95rem;">9 out of 10 correct</div>
+            </div>
+            <div id="quiz-missed-container" style="margin-bottom: 16px;"></div>
+            <button class="btn" id="quiz-retry-missed-btn" onclick="retryMissedFromLastTest()" style="display: none; margin-bottom: 10px;">Retry Missed Questions</button>
+            <button class="btn btn-secondary" onclick="showQuizSetup()">Back to Test Menu</button>
+        </div>
+
+        <div class="version-text app-version-display"></div>
+    </section>
+
+    <!-- ==================== VIEW 4: DATA & METRICS ==================== -->
     <section id="view-metrics" class="view-panel">
         <div class="card">
-            <div class="card-title standalone">Live Tracking Parameters</div>
+            <div class="card-title standalone">Kata Cycle Telemetry</div>
             <div class="telemetry-row">
                 <span class="telemetry-label">Open Hand Remaining</span>
                 <span id="openRemaining" class="highlight">0/0</span>
@@ -239,26 +447,47 @@
                 <span id="cycleStatus" class="highlight">Fresh Start</span>
             </div>
         </div>
+
+        <div class="card">
+            <div class="card-title standalone">Study & Exam Progress</div>
+            <div class="telemetry-row">
+                <span class="telemetry-label">Study Items Mastered</span>
+                <span id="studyMasteredCount" class="highlight">0 / 0</span>
+            </div>
+            <div class="telemetry-row">
+                <span class="telemetry-label">Items Flagged for Review</span>
+                <span id="studyWeakCount" class="highlight">0</span>
+            </div>
+            <div class="telemetry-row">
+                <span class="telemetry-label">Practice Tests Completed</span>
+                <span id="testsTakenCount" class="highlight">0</span>
+            </div>
+            <div class="telemetry-row">
+                <span class="telemetry-label">Average Test Score</span>
+                <span id="avgTestScore" class="highlight">—</span>
+            </div>
+        </div>
         
         <div class="card">
-            <div class="card-title standalone">Session History</div>
+            <div class="card-title standalone">Recent Kata Session History</div>
             <div class="history-list" id="history-log-container"></div>
         </div>
 
-        <button class="btn btn-secondary" onclick="resetApp()">Force Hard Reset & Re-shuffle</button>
+        <button class="btn btn-secondary" onclick="resetApp()">Force Hard Reset & Re-shuffle Katas</button>
         
         <div class="version-text app-version-display"></div>
     </section>
 
+    <!-- ==================== VIEW 5: SETTINGS ==================== -->
     <section id="view-settings" class="view-panel">
         <button class="btn" id="install-pwa-btn" onclick="installPWA()" style="display: none; background-color: #2ed573; margin-bottom: 16px;">
             📥 Install App to Phone
         </button>
 
         <div class="card">
-            <div class="card-title standalone">Curriculum Scope</div>
+            <div class="card-title standalone">Curriculum & Study Scope</div>
             <div class="form-group">
-                <label class="dropdown-label" for="rankSelect">Current Belt Rank</label>
+                <label class="dropdown-label" for="rankSelect">Current / Target Belt Rank</label>
                 <select id="rankSelect" onchange="handleDropdownChange()">
                     <option value="10">10th KYU White Belt</option>
                     <option value="8">8th KYU Yellow Belt</option>
@@ -276,7 +505,7 @@
             </div>
             
             <div class="form-group">
-                <label class="dropdown-label" for="scopeSelect">Rank Scope</label>
+                <label class="dropdown-label" for="scopeSelect">Rank Scope (Applies to Katas & Study)</label>
                 <select id="scopeSelect" onchange="handleDropdownChange()">
                     <option value="cumulative">Cumulative (Rank & Below)</option>
                     <option value="single">Current Rank Only</option>
@@ -284,7 +513,7 @@
             </div>
 
             <div class="form-group">
-                <label class="dropdown-label" for="orderSelect">Training Sequence</label>
+                <label class="dropdown-label" for="orderSelect">Kata Training Sequence</label>
                 <select id="orderSelect" onchange="handleDropdownChange()">
                     <option value="random">Alternating & Shuffled</option>
                     <option value="sequential">Sequential (Open -> Weapons)</option>
@@ -314,7 +543,7 @@
 
         <div class="card">
             <div class="card-title standalone">Data Management</div>
-            <button class="btn btn-secondary" onclick="exportStateToFile()">Export Backup (JSON)</button>
+            <button class="btn btn-secondary" onclick="exportStateToFile()">Export Full Backup (JSON)</button>
             <button class="btn btn-secondary" style="position: relative;">
                 Import Backup
                 <input type="file" onchange="importStateFromFile(event)" style="position: absolute; left: 0; top: 0; opacity: 0; width: 100%; height: 100%; cursor: pointer;">
@@ -338,10 +567,19 @@
     <button class="ios-install-close" onclick="dismissIosBanner()">✕</button>
 </div>
 
+<!-- 5-Tab Bottom Bar -->
 <nav class="bottom-nav">
     <button class="nav-item active" id="nav-train" onclick="switchView('train')">
         <svg viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10h3l-4-4-4 4h3v4h2v-4z"/></svg>
-        Train
+        Katas
+    </button>
+    <button class="nav-item" id="nav-flashcards" onclick="switchView('flashcards')">
+        <svg viewBox="0 0 24 24"><path d="M4 6H2v14c0 1.1.9 2 2 2h14v-2H4V6zm16-4H8c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zm0 14H8V4h12v12z"/></svg>
+        Cards
+    </button>
+    <button class="nav-item" id="nav-quiz" onclick="switchView('quiz')">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-8.29 13.29a.996.996 0 0 1-1.41 0L5.71 12.7a.996.996 0 1 1 1.41-1.41L10 14.17l6.88-6.88a.996.996 0 1 1 1.41 1.41l-7.58 7.59z"/></svg>
+        Test
     </button>
     <button class="nav-item" id="nav-metrics" onclick="switchView('metrics')">
         <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zM9 17H7v-7h2v7zm4 0h-2V7h2v10zm4 0h-2v-4h2v4z"/></svg>
@@ -353,39 +591,31 @@
     </button>
 </nav>
 
+<script src="study-data.js"></script>
 <script>
 // --- Service Worker Registration ---
 if ('serviceWorker' in navigator) {
     window.addEventListener('load', () => {
         navigator.serviceWorker.register('./sw.js')
-            .then(registration => console.log('ServiceWorker registered'))
-            .catch(error => console.log('ServiceWorker failed: ', error));
+            .then(() => console.log('ServiceWorker registered'))
+            .catch(err => console.log('ServiceWorker failed: ', err));
     });
 }
 
 // --- Custom PWA Install Button ---
 let deferredPrompt;
-
 window.addEventListener('beforeinstallprompt', (e) => {
-    // Prevent the default mini-infobar from appearing
     e.preventDefault();
-    // Stash the event so it can be triggered later
     deferredPrompt = e;
-    // Unhide our custom install button
     const installBtn = document.getElementById('install-pwa-btn');
     if (installBtn) installBtn.style.display = 'block';
 });
 
 function installPWA() {
     if (!deferredPrompt) return;
-    
-    // Show the native Chrome install prompt
     deferredPrompt.prompt();
-    
-    // Wait for the user to respond
     deferredPrompt.userChoice.then((choiceResult) => {
         if (choiceResult.outcome === 'accepted') {
-            // Hide the button if they successfully installed it
             document.getElementById('install-pwa-btn').style.display = 'none';
         }
         deferredPrompt = null;
@@ -393,7 +623,8 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "1.55";
+const APP_VERSION = "2.00";
+const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
 const curriculum = [
@@ -414,24 +645,15 @@ const curriculum = [
 // --- Theme Engine ---
 function updateBeltTheme(rankId) {
     const root = document.documentElement;
-    let themeColor = "#121214"; // Default Black
-
-    // Using rich, dark tones to maintain readability and the dark mode aesthetic
+    let themeColor = "#121214";
     switch(rankId) {
-        case "10": themeColor = "#2c3036"; break; // White Belt (Dark Slate)
-        case "8": 
-        case "7": themeColor = "#423b12"; break;  // Yellow Belt (Dark Gold)
-        case "6": 
-        case "5": themeColor = "#132745"; break;  // Blue Belt (Navy)
-        case "4": 
-        case "3": themeColor = "#123b1d"; break;  // Green Belt (Forest)
-        case "2": 
-        case "1": themeColor = "#3b2210"; break;  // Brown Belt (Deep Cocoa)
-        case "b1": 
-        case "b2": 
-        case "b3": themeColor = "#000000"; break; // Black Belt (Pitch Black)
+        case "10": themeColor = "#2c3036"; break;
+        case "8": case "7": themeColor = "#423b12"; break;
+        case "6": case "5": themeColor = "#132745"; break;
+        case "4": case "3": themeColor = "#123b1d"; break;
+        case "2": case "1": themeColor = "#3b2210"; break;
+        case "b1": case "b2": case "b3": themeColor = "#000000"; break;
     }
-    
     root.style.setProperty('--bg-primary', themeColor);
 }
 
@@ -443,7 +665,11 @@ const DEFAULT_STATE = {
     },
     activePool: { openHand: [], weapons: { nunchaku: [], bo: [], sai: [], tonfa: [] } },
     uiState: { nextTypeNeeded: "open", kata: "Ready?", type: "Click Below to Begin", status: "Fresh Start" },
-    history: []
+    history: [],
+    study: {
+        mastery: {},      // { itemId: 1 | 3 | 5 }
+        quizHistory: []   // [ { date, mode, score, total } ]
+    }
 };
 
 let appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
@@ -453,7 +679,6 @@ let pendingRating = null;
 
 // --- Core Initialization & Storage ---
 function initApp() {
-    // Inject the version number into all pages
     document.querySelectorAll('.app-version-display').forEach(el => {
         el.innerText = `App Version ${APP_VERSION}`;
     });
@@ -469,12 +694,14 @@ function initApp() {
             appState.activePool = parsed.activePool || DEFAULT_STATE.activePool;
             appState.uiState = parsed.uiState || DEFAULT_STATE.uiState;
             appState.history = parsed.history || [];
+            appState.study = {
+                mastery: (parsed.study && parsed.study.mastery) ? parsed.study.mastery : {},
+                quizHistory: (parsed.study && parsed.study.quizHistory) ? parsed.study.quizHistory : []
+            };
             
-            // Sync dropdowns
             document.getElementById("rankSelect").value = appState.settings.rankId;
             document.getElementById("scopeSelect").value = appState.settings.scope;
             document.getElementById("orderSelect").value = appState.settings.order;
-
         } catch(e) { 
             console.error("Storage error, resetting"); 
             isFirstVisit = true; 
@@ -483,26 +710,22 @@ function initApp() {
         isFirstVisit = true; 
     }
     
-    // Evaluate availability and sync checkboxes
     enforceWeaponAvailability();
     recalculateTotals();
     
-    // Auto-reset if needed, otherwise render current state
     if (appState.activePool.openHand.length === 0 && getTotalWeaponsCount(appState.activePool.weapons) === 0 && appState.uiState.status !== "Session complete! Auto-reset.") {
         resetApp();
     } else {
         renderUI();
     }
 
-    // Apply the saved belt color theme
     updateBeltTheme(appState.settings.rankId);
+    resetFlashcardDeck();
 
-    // Intercept the default view and route to Settings for new users
     if (isFirstVisit) {
         switchView('settings');
     }
     
-    // Run the iOS check
     checkIosInstall();
 }
 
@@ -512,90 +735,73 @@ function saveState() {
 }
 
 // --- Dynamic Settings Rules ---
-
-// Fires ONLY when dropdown menus change
 function handleDropdownChange() {
     appState.settings.rankId = document.getElementById("rankSelect").value;
     appState.settings.scope = document.getElementById("scopeSelect").value;
     appState.settings.order = document.getElementById("orderSelect").value;
     
-    // Update background color based on new rank
     updateBeltTheme(appState.settings.rankId);
-    
-    // Update what checkboxes are allowed/visible, remembering true user preference
     enforceWeaponAvailability();
     resetApp();
+    resetFlashcardDeck();
 }
 
-// Fires ONLY when a specific weapon checkbox is tapped
 function handleToggleChange(wpn) {
     const el = document.getElementById(`wpn-${wpn}`);
-    appState.settings.weapons[wpn] = el.checked; // Update core preference
+    appState.settings.weapons[wpn] = el.checked;
     resetApp();
 }
 
 function enforceWeaponAvailability() {
     const avail = { nunchaku: false, bo: false, sai: false, tonfa: false };
-    
-    // Figure out which weapons actually exist based on current rank/scope
     for (let rank of curriculum) {
         if (appState.settings.scope === "single" && rank.id !== appState.settings.rankId) continue;
-        
         if (rank.weapons.nunchaku.length > 0) avail.nunchaku = true;
         if (rank.weapons.bo.length > 0) avail.bo = true;
         if (rank.weapons.sai.length > 0) avail.sai = true;
         if (rank.weapons.tonfa.length > 0) avail.tonfa = true;
-
         if (appState.settings.scope === "cumulative" && rank.id === appState.settings.rankId) break;
     }
 
-    // Apply rules visually without destroying the core preference setting
     ['nunchaku', 'bo', 'sai', 'tonfa'].forEach(wpn => {
         const el = document.getElementById(`wpn-${wpn}`);
         const label = el.parentElement;
-        
         if (!avail[wpn]) {
             el.disabled = true;
-            el.checked = false; // Force unchecked visually
+            el.checked = false;
             label.style.opacity = '0.3';
         } else {
             el.disabled = false;
             label.style.opacity = '1';
-            el.checked = appState.settings.weapons[wpn]; // Restore to user's saved preference
+            el.checked = appState.settings.weapons[wpn];
         }
     });
 }
 
 function selectAllWeapons() {
     ['nunchaku', 'bo', 'sai', 'tonfa'].forEach(wpn => {
-        appState.settings.weapons[wpn] = true; // Turn everything on in the background preference
+        appState.settings.weapons[wpn] = true;
     });
-    
-    enforceWeaponAvailability(); // Sync UI so only the available ones check themselves visually
+    enforceWeaponAvailability();
     resetApp();
 }
 
 function compileTargetLists() {
     let targetOpen = [];
     let targetWeapons = { nunchaku: [], bo: [], sai: [], tonfa: [] };
-    
     for (let rank of curriculum) {
         if (appState.settings.scope === "single" && rank.id !== appState.settings.rankId) continue;
-        
         targetOpen = targetOpen.concat(rank.openHand);
-        
-        // Only pull katas if the user's preference for that weapon is TRUE
         if (appState.settings.weapons.nunchaku) targetWeapons.nunchaku = targetWeapons.nunchaku.concat(rank.weapons.nunchaku);
         if (appState.settings.weapons.bo) targetWeapons.bo = targetWeapons.bo.concat(rank.weapons.bo);
         if (appState.settings.weapons.sai) targetWeapons.sai = targetWeapons.sai.concat(rank.weapons.sai);
         if (appState.settings.weapons.tonfa) targetWeapons.tonfa = targetWeapons.tonfa.concat(rank.weapons.tonfa);
-        
         if (appState.settings.scope === "cumulative" && rank.id === appState.settings.rankId) break;
     }
     return { open: targetOpen, weapons: targetWeapons };
 }
 
-// --- Engine & UI Helpers ---
+// --- Kata Randomizer Engine ---
 function getTotalWeaponsCount(pool) {
     return pool.nunchaku.length + pool.bo.length + pool.sai.length + pool.tonfa.length;
 }
@@ -615,7 +821,7 @@ function getNextKata() {
         appState.uiState.status = "Session complete! Auto-reset.";
         appState.uiState.kata = "Ready?";
         appState.uiState.type = "Click Below to Begin";
-        document.getElementById('roll-button').innerText = "Hajime!"; // Reset text
+        document.getElementById('roll-button').innerText = "Hajime!";
         saveState();
         return;
     }
@@ -647,10 +853,8 @@ function getNextKata() {
 
             let randType = avail[Math.floor(Math.random() * avail.length)];
             let targetPool = pool.weapons[randType];
-            
             let index = Math.floor(Math.random() * targetPool.length);
             selectedKata = targetPool.splice(index, 1)[0];
-            
             currentType = randType.charAt(0).toUpperCase() + randType.slice(1);
             appState.uiState.nextTypeNeeded = "open";
         }
@@ -662,43 +866,31 @@ function getNextKata() {
 
     document.getElementById('scoring-card').style.display = 'block';
     document.getElementById('roll-button').style.display = 'none';
-
     saveState();
 }
 
 function selectRating(rating) {
     pendingRating = rating;
-    
-    // Clear the selected class from all buttons
     document.querySelectorAll('.btn-rate').forEach(btn => btn.classList.remove('selected'));
-    
-    // Add the selected class to the clicked button
     document.getElementById(`btn-rate-${rating}`).classList.add('selected');
-    
-    // Reveal the Next button
     document.getElementById('next-button').style.display = 'block';
 }
 
 function submitLogAndNext() {
-    if (!pendingRating) return; // Failsafe
-    
+    if (!pendingRating) return;
     const entry = {
-        id: crypto.randomUUID(),
+        id: crypto.randomUUID ? crypto.randomUUID() : String(Date.now()),
         timestamp: new Date().toISOString(),
         kataName: appState.uiState.kata,
         type: appState.uiState.type,
         rating: pendingRating
     };
-    
     appState.history.unshift(entry); 
     saveState();
 
-    // Reset the scoring UI state for the next round
     pendingRating = null;
     document.querySelectorAll('.btn-rate').forEach(btn => btn.classList.remove('selected'));
     document.getElementById('next-button').style.display = 'none';
-    
-    // Trigger the next cycle immediately
     getNextKata();
 }
 
@@ -709,22 +901,473 @@ function resetApp() {
         nunchaku: [...lists.weapons.nunchaku], bo: [...lists.weapons.bo],
         sai: [...lists.weapons.sai], tonfa: [...lists.weapons.tonfa]
     };
-    
     appState.uiState = { nextTypeNeeded: "open", kata: "Ready?", type: "Click Below to Begin", status: "Fresh Start" };
     recalculateTotals();
     
-    // Reset Scoring UI
     pendingRating = null;
     document.querySelectorAll('.btn-rate').forEach(btn => btn.classList.remove('selected'));
     document.getElementById('next-button').style.display = 'none';
-    
     document.getElementById('scoring-card').style.display = 'none';
     document.getElementById('roll-button').style.display = 'block';
-    document.getElementById('roll-button').innerText = "Hajime!"; // Reset text
-    
+    document.getElementById('roll-button').innerText = "Hajime!";
     saveState();
 }
 
+// --- Shared Rank Filter Helper for Study Items ---
+function isRankIncluded(itemRankId) {
+    const selectedRank = appState.settings.rankId;
+    const scope = appState.settings.scope;
+    if (scope === "single") {
+        // Group intermediate ranks into their nearest curriculum tier if single-rank selected
+        const tierMap = { "8": "10", "7": "10", "5": "6", "4": "6", "2": "3", "1": "3", "b2": "b1", "b3": "b1" };
+        return itemRankId === selectedRank || itemRankId === tierMap[selectedRank];
+    }
+    const targetIdx = RANK_ORDER.indexOf(selectedRank);
+    const itemIdx = RANK_ORDER.indexOf(itemRankId);
+    return itemIdx !== -1 && itemIdx <= targetIdx;
+}
+
+function getAllNormalizedStudyItems() {
+    if (typeof STUDY_DATABASE === "undefined") return [];
+    const items = [];
+    STUDY_DATABASE.vocabulary.forEach(v => {
+        items.push({
+            id: v.id,
+            kind: "vocab",
+            rank: v.rank,
+            cat: v.cat,
+            frontJp: v.jp,
+            frontEn: v.en,
+            kanji: v.kanji || "",
+            isBBExam: true
+        });
+    });
+    STUDY_DATABASE.facts.forEach(f => {
+        items.push({
+            id: f.id,
+            kind: "fact",
+            rank: f.rank,
+            cat: f.cat,
+            q: f.q,
+            a: f.a,
+            distractors: f.distractors || [],
+            isBBExam: !!f.isBBExam
+        });
+    });
+    return items;
+}
+
+// --- FLASHCARD ENGINE ---
+let fcDeck = [];
+let fcIndex = 0;
+let fcFlipped = false;
+
+function resetFlashcardDeck() {
+    const topic = document.getElementById("fcDeckFilter").value;
+    const allItems = getAllNormalizedStudyItems();
+
+    let filtered = allItems.filter(item => {
+        if (!isRankIncluded(item.rank)) return false;
+        if (topic === "all") return true;
+        if (topic === "vocab") return item.kind === "vocab";
+        if (topic === "facts") return item.kind === "fact";
+        return item.cat === topic;
+    });
+
+    // Fallback if strict single rank has no items for a specific niche filter
+    if (filtered.length === 0) {
+        filtered = allItems.filter(item => {
+            if (topic === "all") return true;
+            if (topic === "vocab") return item.kind === "vocab";
+            if (topic === "facts") return item.kind === "fact";
+            return item.cat === topic;
+        });
+    }
+
+    // Spaced-repetition weighted shuffle: missed (1) appears 3x, hard (3) 2x, mastered (5) 1x
+    const weighted = [];
+    filtered.forEach(item => {
+        const score = appState.study.mastery[item.id] || 2;
+        const copies = score === 1 ? 3 : (score === 3 ? 2 : 1);
+        for (let i = 0; i < copies; i++) weighted.push(item);
+    });
+
+    // Shuffle and deduplicate preserving weighted order
+    for (let i = weighted.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [weighted[i], weighted[j]] = [weighted[j], weighted[i]];
+    }
+    const seen = new Set();
+    fcDeck = [];
+    weighted.forEach(item => {
+        if (!seen.has(item.id)) {
+            seen.add(item.id);
+            fcDeck.push(item);
+        }
+    });
+
+    fcIndex = 0;
+    fcFlipped = false;
+    renderFlashcard();
+}
+
+function renderFlashcard() {
+    const dir = document.getElementById("fcDirection").value;
+    const progressEl = document.getElementById("fcDeckProgress");
+    const badgeEl = document.getElementById("fc-category-badge");
+    const kanjiEl = document.getElementById("fc-kanji-display");
+    const frontEl = document.getElementById("fc-front-text");
+    const backArea = document.getElementById("fc-back-area");
+    const backEl = document.getElementById("fc-back-text");
+    const hintEl = document.getElementById("fc-tap-hint");
+    const rateCard = document.getElementById("fc-rating-card");
+
+    if (fcDeck.length === 0) {
+        progressEl.innerText = "0 cards";
+        badgeEl.innerText = "Empty";
+        frontEl.innerText = "No cards match this filter.";
+        backArea.style.display = "none";
+        rateCard.style.display = "none";
+        return;
+    }
+
+    const card = fcDeck[fcIndex];
+    progressEl.innerText = `Card ${fcIndex + 1} of ${fcDeck.length}`;
+    badgeEl.innerText = card.cat;
+
+    kanjiEl.style.display = "none";
+    frontEl.classList.remove("question-sized");
+    backEl.classList.remove("question-sized");
+
+    if (card.kind === "vocab") {
+        if (dir === "jp-en") {
+            if (card.kanji) {
+                kanjiEl.innerText = card.kanji;
+                kanjiEl.style.display = "block";
+            }
+            frontEl.innerText = card.frontJp;
+            backEl.innerText = card.frontEn;
+        } else {
+            frontEl.innerText = card.frontEn;
+            backEl.innerText = card.kanji ? `${card.frontJp} (${card.kanji})` : card.frontJp;
+        }
+    } else {
+        frontEl.classList.add("question-sized");
+        backEl.classList.add("question-sized");
+        frontEl.innerText = card.q;
+        backEl.innerText = card.a;
+    }
+
+    if (fcFlipped) {
+        backArea.style.display = "block";
+        rateCard.style.display = "block";
+        hintEl.innerText = "Rate recall below to advance";
+    } else {
+        backArea.style.display = "none";
+        rateCard.style.display = "none";
+        hintEl.innerText = "Tap card to reveal answer";
+    }
+}
+
+function flipFlashcard() {
+    if (fcDeck.length === 0) return;
+    fcFlipped = !fcFlipped;
+    renderFlashcard();
+}
+
+function rateFlashcard(score) {
+    if (fcDeck.length === 0) return;
+    const card = fcDeck[fcIndex];
+    appState.study.mastery[card.id] = score;
+    saveState();
+
+    fcFlipped = false;
+    fcIndex++;
+    if (fcIndex >= fcDeck.length) {
+        resetFlashcardDeck();
+    } else {
+        renderFlashcard();
+    }
+}
+
+// --- PRACTICE TEST / QUIZ ENGINE ---
+let activeQuiz = {
+    questions: [],
+    currentIndex: 0,
+    score: 0,
+    missed: [],
+    answered: false,
+    modeLabel: "",
+    timerInterval: null,
+    secondsLeft: 0
+};
+
+function startPracticeTest(customItems = null) {
+    const mode = document.getElementById("quizModeSelect").value;
+    const topic = document.getElementById("quizTopicSelect").value;
+    const allItems = getAllNormalizedStudyItems();
+
+    let pool = [];
+    let count = 10;
+    let useTimer = false;
+    let modeLabel = "Quick Drill";
+
+    if (customItems && customItems.length > 0) {
+        pool = [...customItems];
+        count = pool.length;
+        modeLabel = "Missed Items Review";
+    } else if (mode === "missedOnly") {
+        pool = allItems.filter(it => appState.study.mastery[it.id] === 1 || appState.study.mastery[it.id] === 3);
+        if (pool.length === 0) {
+            alert("No missed or hard items flagged yet! Take a drill or use flashcards first.");
+            return;
+        }
+        count = Math.min(20, pool.length);
+        modeLabel = "Weak Items Drill";
+    } else if (mode === "bbExam") {
+        pool = allItems.filter(it => it.isBBExam);
+        count = Math.min(35, pool.length);
+        useTimer = true;
+        modeLabel = "Black Belt Practice Exam";
+    } else if (mode === "vocabOnly") {
+        pool = allItems.filter(it => it.kind === "vocab" && isRankIncluded(it.rank));
+        if (topic !== "all") pool = pool.filter(it => it.cat === topic);
+        count = Math.min(20, pool.length);
+        modeLabel = "Japanese Vocabulary Test";
+    } else {
+        pool = allItems.filter(it => isRankIncluded(it.rank));
+        if (topic !== "all") pool = pool.filter(it => it.cat === topic);
+        count = mode === "drill25" ? Math.min(25, pool.length) : Math.min(10, pool.length);
+        modeLabel = mode === "drill25" ? "Belt Rank Mock Exam" : "Quick Drill";
+    }
+
+    if (pool.length === 0) {
+        pool = allItems.filter(it => topic === "all" ? true : it.cat === topic);
+        count = Math.min(10, pool.length);
+    }
+
+    // Shuffle pool and slice
+    for (let i = pool.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [pool[i], pool[j]] = [pool[j], pool[i]];
+    }
+    const selected = pool.slice(0, count);
+
+    // Build MC question objects
+    const questions = selected.map(item => buildMCQuestion(item, allItems));
+
+    clearInterval(activeQuiz.timerInterval);
+    activeQuiz = {
+        questions,
+        currentIndex: 0,
+        score: 0,
+        missed: [],
+        answered: false,
+        modeLabel,
+        timerInterval: null,
+        secondsLeft: useTimer ? 30 * 60 : 0
+    };
+
+    document.getElementById("quiz-setup-card").style.display = "none";
+    document.getElementById("quiz-results-card").style.display = "none";
+    document.getElementById("quiz-active-card").style.display = "block";
+
+    const timerEl = document.getElementById("quiz-timer-badge");
+    if (useTimer) {
+        timerEl.style.display = "inline-block";
+        updateQuizTimerDisplay();
+        activeQuiz.timerInterval = setInterval(() => {
+            activeQuiz.secondsLeft--;
+            updateQuizTimerDisplay();
+            if (activeQuiz.secondsLeft <= 0) {
+                clearInterval(activeQuiz.timerInterval);
+                finishPracticeTest();
+            }
+        }, 1000);
+    } else {
+        timerEl.style.display = "none";
+    }
+
+    renderQuizQuestion();
+}
+
+function buildMCQuestion(item, allItems) {
+    if (item.kind === "fact") {
+        const choices = [item.a, ...item.distractors.slice(0, 3)];
+        shuffleArray(choices);
+        return {
+            item,
+            cat: item.cat,
+            question: item.q,
+            correctAnswer: item.a,
+            options: choices
+        };
+    }
+
+    // Vocabulary: randomly ask JP -> EN (70%) or EN -> JP (30%)
+    const askJpToEn = Math.random() < 0.7;
+    const sameCatVocab = allItems.filter(x => x.kind === "vocab" && x.cat === item.cat && x.id !== item.id);
+    const fallbackVocab = allItems.filter(x => x.kind === "vocab" && x.id !== item.id);
+    const distractorPool = sameCatVocab.length >= 3 ? sameCatVocab : fallbackVocab;
+
+    shuffleArray(distractorPool);
+    const pickedDistractors = distractorPool.slice(0, 3);
+
+    if (askJpToEn) {
+        const prompt = item.kanji ? `What is the meaning of "${item.frontJp}" (${item.kanji})?` : `What is the English meaning of "${item.frontJp}"?`;
+        const options = [item.frontEn, ...pickedDistractors.map(d => d.frontEn)];
+        shuffleArray(options);
+        return { item, cat: item.cat, question: prompt, correctAnswer: item.frontEn, options };
+    } else {
+        const prompt = `Which Japanese term means "${item.frontEn}"?`;
+        const options = [item.frontJp, ...pickedDistractors.map(d => d.frontJp)];
+        shuffleArray(options);
+        return { item, cat: item.cat, question: prompt, correctAnswer: item.frontJp, options };
+    }
+}
+
+function shuffleArray(arr) {
+    for (let i = arr.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+}
+
+function updateQuizTimerDisplay() {
+    const mins = Math.floor(activeQuiz.secondsLeft / 60);
+    const secs = activeQuiz.secondsLeft % 60;
+    document.getElementById("quiz-timer-badge").innerText =
+        `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+}
+
+function renderQuizQuestion() {
+    const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+    activeQuiz.answered = false;
+
+    document.getElementById("quiz-counter").innerText =
+        `Question ${activeQuiz.currentIndex + 1} of ${activeQuiz.questions.length}`;
+    document.getElementById("quiz-cat-badge").innerText = qObj.cat;
+    document.getElementById("quiz-question-text").innerText = qObj.question;
+    document.getElementById("quiz-next-btn").style.display = "none";
+
+    const container = document.getElementById("quiz-options-container");
+    container.innerHTML = "";
+
+    qObj.options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "mc-option-btn";
+        btn.innerText = optText;
+        btn.onclick = () => selectQuizAnswer(idx, optText);
+        container.appendChild(btn);
+    });
+}
+
+function selectQuizAnswer(selectedIdx, selectedText) {
+    if (activeQuiz.answered) return;
+    activeQuiz.answered = true;
+
+    const qObj = activeQuiz.questions[activeQuiz.currentIndex];
+    const isCorrect = selectedText === qObj.correctAnswer;
+    const buttons = document.querySelectorAll("#quiz-options-container .mc-option-btn");
+
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (btn.innerText === qObj.correctAnswer) {
+            btn.classList.add("correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+            btn.classList.add("incorrect");
+        } else {
+            btn.classList.add("dimmed");
+        }
+    });
+
+    if (isCorrect) {
+        activeQuiz.score++;
+        if (appState.study.mastery[qObj.item.id] !== 5) {
+            appState.study.mastery[qObj.item.id] = 5;
+        }
+    } else {
+        appState.study.mastery[qObj.item.id] = 1;
+        activeQuiz.missed.push({
+            item: qObj.item,
+            question: qObj.question,
+            chosen: selectedText,
+            correct: qObj.correctAnswer
+        });
+    }
+    saveState();
+
+    const nextBtn = document.getElementById("quiz-next-btn");
+    nextBtn.innerText = (activeQuiz.currentIndex + 1 >= activeQuiz.questions.length) ? "Finish & View Score" : "Next Question";
+    nextBtn.style.display = "block";
+}
+
+function nextQuizQuestion() {
+    activeQuiz.currentIndex++;
+    if (activeQuiz.currentIndex >= activeQuiz.questions.length) {
+        finishPracticeTest();
+    } else {
+        renderQuizQuestion();
+    }
+}
+
+function finishPracticeTest() {
+    clearInterval(activeQuiz.timerInterval);
+    const total = activeQuiz.questions.length;
+    const pct = total > 0 ? Math.round((activeQuiz.score / total) * 100) : 0;
+
+    appState.study.quizHistory.unshift({
+        date: new Date().toISOString(),
+        mode: activeQuiz.modeLabel,
+        score: activeQuiz.score,
+        total: total,
+        pct: pct
+    });
+    saveState();
+
+    document.getElementById("quiz-active-card").style.display = "none";
+    document.getElementById("quiz-results-card").style.display = "block";
+
+    document.getElementById("quiz-score-big").innerText = `${pct}%`;
+    document.getElementById("quiz-score-big").style.color = pct >= 80 ? "var(--success)" : "var(--accent)";
+    document.getElementById("quiz-score-detail").innerText = `${activeQuiz.score} out of ${total} correct`;
+
+    const missedContainer = document.getElementById("quiz-missed-container");
+    const retryBtn = document.getElementById("quiz-retry-missed-btn");
+
+    if (activeQuiz.missed.length === 0) {
+        missedContainer.innerHTML = `<div style="text-align:center; color: var(--success); font-weight:bold; padding: 10px;">Clean sweep! Zero missed questions.</div>`;
+        retryBtn.style.display = "none";
+    } else {
+        missedContainer.innerHTML = `<div class="card-title standalone">Review Missed (${activeQuiz.missed.length})</div>` +
+            activeQuiz.missed.map(m => `
+                <div class="missed-review-item">
+                    <div class="q-line">${m.question}</div>
+                    <div class="your-ans">Your answer: ${m.chosen}</div>
+                    <div class="right-ans">Correct: ${m.correct}</div>
+                </div>
+            `).join("");
+        retryBtn.style.display = "block";
+    }
+}
+
+function retryMissedFromLastTest() {
+    const items = activeQuiz.missed.map(m => m.item);
+    startPracticeTest(items);
+}
+
+function abortPracticeTest() {
+    clearInterval(activeQuiz.timerInterval);
+    showQuizSetup();
+}
+
+function showQuizSetup() {
+    document.getElementById("quiz-active-card").style.display = "none";
+    document.getElementById("quiz-results-card").style.display = "none";
+    document.getElementById("quiz-setup-card").style.display = "block";
+}
+
+// --- Shared Render & Navigation ---
 function renderUI() {
     const ui = appState.uiState;
     const pool = appState.activePool;
@@ -736,6 +1379,23 @@ function renderUI() {
     document.getElementById("openRemaining").innerText = `${pool.openHand.length}/${totalOpenHandCount}`;
     document.getElementById("weaponsRemaining").innerText = `${weaponsLeft}/${totalWeaponsCount}`;
     document.getElementById("cycleStatus").innerText = ui.status;
+
+    // Study & Exam Metrics
+    const allItems = getAllNormalizedStudyItems();
+    const masteryVals = Object.values(appState.study.mastery);
+    const mastered = masteryVals.filter(v => v === 5).length;
+    const weak = masteryVals.filter(v => v === 1 || v === 3).length;
+    document.getElementById("studyMasteredCount").innerText = `${mastered} / ${allItems.length}`;
+    document.getElementById("studyWeakCount").innerText = `${weak}`;
+
+    const qHist = appState.study.quizHistory;
+    document.getElementById("testsTakenCount").innerText = `${qHist.length}`;
+    if (qHist.length > 0) {
+        const avg = Math.round(qHist.reduce((sum, x) => sum + x.pct, 0) / qHist.length);
+        document.getElementById("avgTestScore").innerText = `${avg}%`;
+    } else {
+        document.getElementById("avgTestScore").innerText = "—";
+    }
 
     const historyContainer = document.getElementById('history-log-container');
     if (appState.history.length === 0) {
@@ -761,23 +1421,14 @@ function switchView(targetViewId) {
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
     document.getElementById(`view-${targetViewId}`).classList.add('active');
     document.getElementById(`nav-${targetViewId}`).classList.add('active');
+    if (targetViewId === 'metrics') renderUI();
 }
 
 // --- iOS Install Detection ---
 function checkIosInstall() {
-    // 1. If they previously dismissed it, exit immediately.
     if (localStorage.getItem('yoshukai_ios_dismissed')) return;
-
-    // 2. Check if the device is iOS
-    const isIos = () => {
-        const userAgent = window.navigator.userAgent.toLowerCase();
-        return /iphone|ipad|ipod/.test(userAgent);
-    };
-
-    // 3. Check if the app is already running in standalone (installed) mode
+    const isIos = () => /iphone|ipad|ipod/.test(window.navigator.userAgent.toLowerCase());
     const isStandalone = window.navigator.standalone === true || window.matchMedia('(display-mode: standalone)').matches;
-
-    // If it's an iOS device AND it is NOT installed, show the banner
     if (isIos() && !isStandalone) {
         document.getElementById('ios-install-banner').style.display = 'flex';
     }
