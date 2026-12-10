@@ -573,7 +573,7 @@ const STUDY_DATABASE = {
     },
     {
       id: "f_req_1dan_weapons",
-      rank: "b1",
+      rank: "1",
       cat: "Rank & Testing",
       q: "What weapons katas are required when testing from 1st KYU to 1st Degree Black Belt?",
       a: "3 Bo Katas, 3 Nunchaku Katas, and 3 Sai Katas",
@@ -586,7 +586,7 @@ const STUDY_DATABASE = {
     },
     {
       id: "f_req_1dan_gear",
-      rank: "b1",
+      rank: "1",
       cat: "Rank & Testing",
       q: "According to the Black Belt Practice Exam, what attire and weapons are required as a Yoshukai Black Belt?",
       a: "Uniformed dress suit (with Yoshukai tie & suit patch), hakama, tonfa, and katana",
@@ -599,7 +599,7 @@ const STUDY_DATABASE = {
     },
     {
       id: "f_req_2dan",
-      rank: "b2",
+      rank: "b1",
       cat: "Rank & Testing",
       q: "Which open-hand and weapon katas are required when testing from 1st Degree to 2nd Degree Black Belt?",
       a: "Open-hand: Rohai Dai, Tenshin, Mugen, Bassai, Chinto | Weapons: Sai (Rohai Dai, Mugen, Bassai) & Bo (Shounnokon)",
@@ -612,7 +612,7 @@ const STUDY_DATABASE = {
     },
     {
       id: "f_req_3dan",
-      rank: "b3",
+      rank: "b2",
       cat: "Rank & Testing",
       q: "Which open-hand and weapon forms are required when testing from 2nd Degree to 3rd Degree Black Belt?",
       a: "Open-hand: Sochin | Weapons: Yosei No Kata Sai, Sai tai Bo (1–5), Yo Shu Dai Nunchaku, Tensho Tonfa",
@@ -620,6 +620,19 @@ const STUDY_DATABASE = {
         "Open-hand: San Shi Ryu | Weapons: Bo tai Bo, Iai 1–8, Sai tai Bo 1–6",
         "Open-hand: Bassai & Chinto | Weapons: Bo Shounnokon & Sai Bassai",
         "Open-hand: Shihohai & Seisan | Weapons: Nunchaku Yoshu"
+      ],
+      isBBExam: false
+    },
+    {
+      id: "f_req_4dan",
+      rank: "b3",
+      cat: "Rank & Testing",
+      q: "Which open-hand and weapon forms are required when testing from 3rd Degree to 4th Degree Black Belt?",
+      a: "Open-hand: San Shi Ryu | Weapons: Bo tai Bo, Iai (Samurai Sword 1–8), and Sai tai Bo (1–6)",
+      distractors: [
+        "Open-hand: Sochin | Weapons: Yosei No Kata Sai, Sai tai Bo (1–5), Yo Shu Dai Nunchaku, Tensho Tonfa",
+        "Open-hand: Rohai Dai, Tenshin, Mugen, Bassai, Chinto | Weapons: Sai (Rohai Dai, Mugen, Bassai) & Bo (Shounnokon)",
+        "Open-hand: Niseishi & Rohai Sho | Weapons: 3 Bo, 3 Nunchaku, 3 Sai"
       ],
       isBBExam: false
     },

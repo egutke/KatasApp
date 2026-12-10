@@ -626,7 +626,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.07";
+const APP_VERSION = "2.08";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -922,7 +922,7 @@ function isRankIncluded(itemRankId) {
     const scope = appState.settings.scope;
     if (scope === "single") {
         // Group intermediate ranks into their nearest curriculum tier if single-rank selected
-        const tierMap = { "8": "10", "7": "10", "5": "6", "4": "6", "2": "3", "1": "3", "b2": "b1", "b3": "b1" };
+        const tierMap = { "8": "10", "7": "10", "5": "6", "4": "6", "2": "3", "1": "3" };
         return itemRankId === selectedRank || itemRankId === tierMap[selectedRank];
     }
     const targetIdx = RANK_ORDER.indexOf(selectedRank);
