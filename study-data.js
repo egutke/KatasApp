@@ -655,14 +655,13 @@ const STUDY_DATABASE = {
 // 3. Complete Next-Rank Testing Requirements Checklist (indexed by Current Rank -> Next Belt Test)
 const TESTING_REQUIREMENTS = {
   "10": {
-    nextRank: "10th KYU Basic Test / 8th KYU Yellow Belt",
-    fee: "10th KYU Basic: Free (after 6 wks) | 8th KYU Yellow: $50",
-    notes: "9th KYU Yellow Belt ($50) is for ages 10 & under only (27 Movements + 2 Combinations).",
+    nextRank: "8th KYU Yellow Belt",
+    fee: "$50",
+    notes: "9th KYU Yellow Belt ($50) is for ages 10 & under only (27 Movements + 2 Combinations). Plus all requirements for previous rank.",
     items: [
       { id: "req10_kata1", cat: "Kata", text: "Ni-Ju Shichi No Kata (27 Movements)" },
       { id: "req10_kata2", cat: "Kata", text: "Kihon Kata Shodan" },
-      { id: "req10_basics", cat: "Basics", text: "Basic Punches, Blocks, Kicks (25 each; front & back legs) & Basic Stances" },
-      { id: "req10_hand", cat: "Basics", text: "5 Basic hand, elbow, & knee techniques" },
+      { id: "req10_basics", cat: "Basics", text: "Basic Punches, Blocks, Kicks (25 each; front & back legs)" },
       { id: "req10_sparring", cat: "Sparring", text: "Sparring (Japanese style)" },
       { id: "req10_kumite", cat: "Ippon Kumite", text: "Ippon Kumite #1" },
       { id: "req10_break", cat: "Breaking", text: "1 hand technique & 1 foot technique" },
