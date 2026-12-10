@@ -48,17 +48,18 @@
         header h1 { color: var(--accent); font-size: 3.4rem; font-weight: bold; letter-spacing: 4px; margin-bottom: 2px; line-height: 1.1; }
         header p { color: var(--text-muted); font-size: 0.8rem; text-transform: uppercase; letter-spacing: 1px; margin-top: 2px; }
         header .section-subheader {
-            display: inline-block;
-            margin-top: 8px;
-            padding: 3px 14px;
-            border-radius: 20px;
-            background-color: rgba(255, 255, 255, 0.06);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-            color: var(--text-main);
-            font-size: 0.78rem;
-            font-weight: 700;
+            display: block;
+            width: 100%;
+            margin-top: 12px;
+            padding: 10px 16px;
+            border-radius: 8px;
+            background-color: var(--accent);
+            color: #ffffff;
+            font-size: 1.05rem;
+            font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 1.5px;
+            letter-spacing: 1.8px;
+            box-shadow: 0 4px 12px rgba(255, 71, 87, 0.28);
         }
 
         /* --- Panel Router Engine --- */
@@ -625,7 +626,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.05";
+const APP_VERSION = "2.06";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
