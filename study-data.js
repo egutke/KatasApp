@@ -301,7 +301,7 @@ const STUDY_DATABASE = {
       id: "f_precept_1",
       rank: "10",
       cat: "Philosophy & Precepts",
-      q: "Five Precepts (Shugyosha Gokun) #1: 'Hitotsu – Reigi o omonzubeshi' translates to:",
+      q: "What is the English meaning of 'Hitotsu – Reigi o omonzubeshi'?",
       a: "Respect and Manners",
       distractors: ["Be Prudent in Action", "Be Prudent in Speech", "Keep High Spirited"],
       isBBExam: true
@@ -310,7 +310,7 @@ const STUDY_DATABASE = {
       id: "f_precept_2",
       rank: "10",
       cat: "Philosophy & Precepts",
-      q: "Five Precepts (Shugyosha Gokun) #2: 'Hitotsu – Taido o imashimubeshi' translates to:",
+      q: "What is the English meaning of 'Hitotsu – Taido o imashimubeshi'?",
       a: "Be Prudent in Action",
       distractors: ["Respect and Manners", "Be Prudent in Speech", "Keep Yourself Clean"],
       isBBExam: true
@@ -319,7 +319,7 @@ const STUDY_DATABASE = {
       id: "f_precept_3",
       rank: "10",
       cat: "Philosophy & Precepts",
-      q: "Five Precepts (Shugyosha Gokun) #3: 'Hitotsu – Gengo o tsutsushimubeshi' translates to:",
+      q: "What is the English meaning of 'Hitotsu – Gengo o tsutsushimubeshi'?",
       a: "Be Prudent in Speech",
       distractors: ["Be Prudent in Action", "Keep High Spirited", "Respect and Manners"],
       isBBExam: true
@@ -328,7 +328,7 @@ const STUDY_DATABASE = {
       id: "f_precept_4",
       rank: "10",
       cat: "Philosophy & Precepts",
-      q: "Five Precepts (Shugyosha Gokun) #4: 'Hitotsu – Iki o sakan ni subeshi' translates to:",
+      q: "What is the English meaning of 'Hitotsu – Iki o sakan ni subeshi'?",
       a: "Keep High Spirited",
       distractors: ["Keep Yourself Clean", "Respect and Manners", "Be Prudent in Speech"],
       isBBExam: true
@@ -337,7 +337,7 @@ const STUDY_DATABASE = {
       id: "f_precept_5",
       rank: "10",
       cat: "Philosophy & Precepts",
-      q: "Five Precepts (Shugyosha Gokun) #5: 'Hitotsu – Seiketsu o mune to subeshi' translates to:",
+      q: "What is the English meaning of 'Hitotsu – Seiketsu o mune to subeshi'?",
       a: "Keep Yourself Clean",
       distractors: ["Keep High Spirited", "Be Prudent in Action", "Respect and Manners"],
       isBBExam: true
