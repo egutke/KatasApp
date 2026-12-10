@@ -341,7 +341,6 @@
         </div>
 
         <div class="card flashcard-box" id="flashcard-stage" onclick="flipFlashcard()">
-            <span class="pill-badge" id="fc-category-badge">Category</span>
             <div id="fc-front-area" style="width: 100%;">
                 <div id="fc-kanji-display" class="fc-kanji" style="display:none;"></div>
                 <div id="fc-front-text" class="fc-main-text">Tap to Start</div>
@@ -623,7 +622,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.00";
+const APP_VERSION = "2.01";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -1014,7 +1013,6 @@ function resetFlashcardDeck() {
 function renderFlashcard() {
     const dir = document.getElementById("fcDirection").value;
     const progressEl = document.getElementById("fcDeckProgress");
-    const badgeEl = document.getElementById("fc-category-badge");
     const kanjiEl = document.getElementById("fc-kanji-display");
     const frontEl = document.getElementById("fc-front-text");
     const backArea = document.getElementById("fc-back-area");
@@ -1024,7 +1022,6 @@ function renderFlashcard() {
 
     if (fcDeck.length === 0) {
         progressEl.innerText = "0 cards";
-        badgeEl.innerText = "Empty";
         frontEl.innerText = "No cards match this filter.";
         backArea.style.display = "none";
         rateCard.style.display = "none";
@@ -1033,7 +1030,6 @@ function renderFlashcard() {
 
     const card = fcDeck[fcIndex];
     progressEl.innerText = `Card ${fcIndex + 1} of ${fcDeck.length}`;
-    badgeEl.innerText = card.cat;
 
     kanjiEl.style.display = "none";
     frontEl.classList.remove("question-sized");
