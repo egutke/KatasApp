@@ -149,7 +149,7 @@ const STUDY_DATABASE = {
   facts: [
     // --- Yoshukai History & Organization ---
     {
-      id: "f_founder",
+      id: "f_founder", subType: "person",
       rank: "10",
       cat: "History & Lineage",
       q: "Who is the Founder (Soke) of Yoshukai Karate?",
@@ -158,7 +158,7 @@ const STUDY_DATABASE = {
       isBBExam: true
     },
     {
-      id: "f_year_founded",
+      id: "f_year_founded", subType: "year",
       rank: "10",
       cat: "History & Lineage",
       q: "In what year was Yoshukai Karate officially founded?",
@@ -167,7 +167,7 @@ const STUDY_DATABASE = {
       isBBExam: true
     },
     {
-      id: "f_home_city",
+      id: "f_home_city", subType: "location",
       rank: "10",
       cat: "History & Lineage",
       q: "In what city and country was Yoshukai Karate founded?",
@@ -176,7 +176,7 @@ const STUDY_DATABASE = {
       isBBExam: true
     },
     {
-      id: "f_first_school",
+      id: "f_first_school", subType: "year",
       rank: "10",
       cat: "History & Lineage",
       q: "In what year did Grandmaster Katsuoh Yamamoto open his first school in Kitakyushu City?",
@@ -185,7 +185,7 @@ const STUDY_DATABASE = {
       isBBExam: false
     },
     {
-      id: "f_yamamoto_instructor",
+      id: "f_yamamoto_instructor", subType: "person",
       rank: "10",
       cat: "History & Lineage",
       q: "Who was Grandmaster Katsuoh Yamamoto's instructor, and what style did he train in?",
@@ -194,7 +194,7 @@ const STUDY_DATABASE = {
       isBBExam: true
     },
     {
-      id: "f_wykko_directors",
+      id: "f_wykko_directors", subType: "person",
       rank: "10",
       cat: "History & Lineage",
       q: "Who are the Directors / Founders (Kaicho) of the World Yoshukai Karate Kobudo Organization (WYKKO)?",
@@ -203,7 +203,7 @@ const STUDY_DATABASE = {
       isBBExam: true
     },
     {
-      id: "f_wykko_hq",
+      id: "f_wykko_hq", subType: "location",
       rank: "10",
       cat: "History & Lineage",
       q: "Where is the U.S. Headquarters of the World Yoshukai Karate Kobudo Organization (WYKKO) located?",
@@ -212,7 +212,7 @@ const STUDY_DATABASE = {
       isBBExam: false
     },
     {
-      id: "f_roswell_instructors",
+      id: "f_roswell_instructors", subType: "person",
       rank: "10",
       cat: "History & Lineage",
       q: "Who are the listed instructors for the Roswell / Atlanta WYKKO dojo in the student handbook?",
@@ -221,7 +221,7 @@ const STUDY_DATABASE = {
       isBBExam: false
     },
     {
-      id: "f_funakoshi",
+      id: "f_funakoshi", subType: "person",
       rank: "b1",
       cat: "History & Lineage",
       q: "Who was the first master to pioneer karate in mainland Japan (from Okinawa)?",
@@ -230,7 +230,7 @@ const STUDY_DATABASE = {
       isBBExam: true
     },
     {
-      id: "f_funakoshi_year",
+      id: "f_funakoshi_year", subType: "year",
       rank: "b1",
       cat: "History & Lineage",
       q: "In what year did Master Gichin Funakoshi change the meaning of 'karate' from 'Chinese hand' to 'empty hand'?",
@@ -239,7 +239,7 @@ const STUDY_DATABASE = {
       isBBExam: true
     },
     {
-      id: "f_usa_intro",
+      id: "f_usa_intro", subType: "person_year",
       rank: "b1",
       cat: "History & Lineage",
       q: "Who introduced Yoshukai Karate to the U.S.A. and in what year?",
@@ -248,7 +248,7 @@ const STUDY_DATABASE = {
       isBBExam: true
     },
     {
-      id: "f_wykko_active_year",
+      id: "f_wykko_active_year", subType: "year",
       rank: "b1",
       cat: "History & Lineage",
       q: "In what year did the World Yoshukai Karate Kobudo Organization (WYKKO) become active?",

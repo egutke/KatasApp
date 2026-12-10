@@ -301,7 +301,7 @@
         <div class="version-text app-version-display"></div>
     </main>
 
-    <!-- ==================== VIEW 2: FLASHCARDS ==================== -->
+    <!-- ==================== VIEW 2: FLASHCARDS (MULTIPLE CHOICE) ==================== -->
     <section id="view-flashcards" class="view-panel">
         <div class="card" style="padding: 14px;">
             <div class="filter-grid">
@@ -336,29 +336,18 @@
             </div>
             <div style="display: flex; justify-content: space-between; align-items: center; font-size: 0.78rem; color: var(--text-muted);">
                 <span id="fcDeckProgress">0 cards in deck</span>
-                <button class="btn-text" onclick="resetFlashcardDeck()">Reshuffle Deck</button>
+                <span id="fcStreakDisplay" style="color: var(--success); font-weight: bold;">Score: 0/0</span>
+                <button class="btn-text" onclick="resetFlashcardDeck()">Reshuffle</button>
             </div>
         </div>
 
-        <div class="card flashcard-box" id="flashcard-stage" onclick="flipFlashcard()">
-            <div id="fc-front-area" style="width: 100%;">
+        <div class="card" id="flashcard-stage" style="padding: 20px 18px;">
+            <div id="fc-front-area" style="width: 100%; text-align: center; margin-bottom: 16px;">
                 <div id="fc-kanji-display" class="fc-kanji" style="display:none;"></div>
-                <div id="fc-front-text" class="fc-main-text">Tap to Start</div>
+                <div id="fc-front-text" class="fc-main-text" style="margin: 6px 0;">Loading...</div>
             </div>
-            <div id="fc-back-area" style="display: none; width: 100%;">
-                <div class="fc-answer-divider"></div>
-                <div id="fc-back-text" class="fc-main-text" style="color: var(--success); margin: 10px 0;">Answer</div>
-            </div>
-            <div class="fc-sub-hint" id="fc-tap-hint">Tap card to reveal answer</div>
-        </div>
-
-        <div class="card" id="fc-rating-card" style="display: none;">
-            <div class="card-title standalone" style="text-align: center;">How well did you know this?</div>
-            <div class="rating-group" style="margin-top: 0;">
-                <button class="btn-rate" onclick="rateFlashcard(1)">❌ Missed</button>
-                <button class="btn-rate" onclick="rateFlashcard(3)">⚠️ Hard</button>
-                <button class="btn-rate" onclick="rateFlashcard(5)">💎 Got It</button>
-            </div>
+            <div class="mc-options" id="fc-options-container"></div>
+            <button class="btn" id="fc-next-btn" onclick="nextFlashcard()" style="display: none; margin-top: 16px;">Next Card</button>
         </div>
 
         <div class="version-text app-version-display"></div>
@@ -622,7 +611,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.01";
+const APP_VERSION = "2.02";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -949,6 +938,7 @@ function getAllNormalizedStudyItems() {
             cat: f.cat,
             q: f.q,
             a: f.a,
+            subType: f.subType || "",
             distractors: f.distractors || [],
             isBBExam: !!f.isBBExam
         });
@@ -956,10 +946,12 @@ function getAllNormalizedStudyItems() {
     return items;
 }
 
-// --- FLASHCARD ENGINE ---
+// --- FLASHCARD ENGINE (MULTIPLE CHOICE) ---
 let fcDeck = [];
 let fcIndex = 0;
-let fcFlipped = false;
+let fcAnswered = false;
+let fcCorrectCount = 0;
+let fcAttemptedCount = 0;
 
 function resetFlashcardDeck() {
     const topic = document.getElementById("fcDeckFilter").value;
@@ -973,7 +965,6 @@ function resetFlashcardDeck() {
         return item.cat === topic;
     });
 
-    // Fallback if strict single rank has no items for a specific niche filter
     if (filtered.length === 0) {
         filtered = allItems.filter(item => {
             if (topic === "all") return true;
@@ -991,11 +982,7 @@ function resetFlashcardDeck() {
         for (let i = 0; i < copies; i++) weighted.push(item);
     });
 
-    // Shuffle and deduplicate preserving weighted order
-    for (let i = weighted.length - 1; i > 0; i--) {
-        const j = Math.floor(Math.random() * (i + 1));
-        [weighted[i], weighted[j]] = [weighted[j], weighted[i]];
-    }
+    shuffleArray(weighted);
     const seen = new Set();
     fcDeck = [];
     weighted.forEach(item => {
@@ -1006,8 +993,56 @@ function resetFlashcardDeck() {
     });
 
     fcIndex = 0;
-    fcFlipped = false;
+    fcAnswered = false;
+    fcCorrectCount = 0;
+    fcAttemptedCount = 0;
+    updateFlashcardStats();
     renderFlashcard();
+}
+
+function updateFlashcardStats() {
+    const statsEl = document.getElementById("fcStreakDisplay");
+    if (statsEl) {
+        statsEl.innerText = `Score: ${fcCorrectCount}/${fcAttemptedCount}`;
+    }
+}
+
+function buildFlashcardChoices(card, dir, allItems) {
+    if (card.kind === "fact") {
+        // Curated distractors already match person names for person answers, years/dates for date/year answers, etc.
+        const pool = [...card.distractors];
+        // If fewer than 3 distractors exist, supplement from facts with matching subType or category
+        if (pool.length < 3) {
+            const extraFacts = allItems.filter(x =>
+                x.kind === "fact" &&
+                x.id !== card.id &&
+                !pool.includes(x.a) &&
+                ((card.subType && x.subType === card.subType) || x.cat === card.cat)
+            );
+            shuffleArray(extraFacts);
+            extraFacts.slice(0, 3 - pool.length).forEach(f => pool.push(f.a));
+        }
+        const choices = [card.a, ...pool.slice(0, 3)];
+        shuffleArray(choices);
+        return { correctAnswer: card.a, options: choices };
+    }
+
+    // Vocabulary: pull 3 wrong answers strictly from the exact same category
+    const sameCatVocab = allItems.filter(x => x.kind === "vocab" && x.cat === card.cat && x.id !== card.id);
+    const fallbackVocab = allItems.filter(x => x.kind === "vocab" && x.id !== card.id);
+    const distractorPool = sameCatVocab.length >= 3 ? [...sameCatVocab] : [...fallbackVocab];
+    shuffleArray(distractorPool);
+    const picked = distractorPool.slice(0, 3);
+
+    if (dir === "jp-en") {
+        const options = [card.frontEn, ...picked.map(d => d.frontEn)];
+        shuffleArray(options);
+        return { correctAnswer: card.frontEn, options };
+    } else {
+        const options = [card.frontJp, ...picked.map(d => d.frontJp)];
+        shuffleArray(options);
+        return { correctAnswer: card.frontJp, options };
+    }
 }
 
 function renderFlashcard() {
@@ -1015,25 +1050,26 @@ function renderFlashcard() {
     const progressEl = document.getElementById("fcDeckProgress");
     const kanjiEl = document.getElementById("fc-kanji-display");
     const frontEl = document.getElementById("fc-front-text");
-    const backArea = document.getElementById("fc-back-area");
-    const backEl = document.getElementById("fc-back-text");
-    const hintEl = document.getElementById("fc-tap-hint");
-    const rateCard = document.getElementById("fc-rating-card");
+    const optionsContainer = document.getElementById("fc-options-container");
+    const nextBtn = document.getElementById("fc-next-btn");
+
+    fcAnswered = false;
+    nextBtn.style.display = "none";
+    optionsContainer.innerHTML = "";
 
     if (fcDeck.length === 0) {
         progressEl.innerText = "0 cards";
         frontEl.innerText = "No cards match this filter.";
-        backArea.style.display = "none";
-        rateCard.style.display = "none";
+        kanjiEl.style.display = "none";
         return;
     }
 
     const card = fcDeck[fcIndex];
+    const allItems = getAllNormalizedStudyItems();
     progressEl.innerText = `Card ${fcIndex + 1} of ${fcDeck.length}`;
 
     kanjiEl.style.display = "none";
     frontEl.classList.remove("question-sized");
-    backEl.classList.remove("question-sized");
 
     if (card.kind === "vocab") {
         if (dir === "jp-en") {
@@ -1042,42 +1078,59 @@ function renderFlashcard() {
                 kanjiEl.style.display = "block";
             }
             frontEl.innerText = card.frontJp;
-            backEl.innerText = card.frontEn;
         } else {
             frontEl.innerText = card.frontEn;
-            backEl.innerText = card.kanji ? `${card.frontJp} (${card.kanji})` : card.frontJp;
         }
     } else {
         frontEl.classList.add("question-sized");
-        backEl.classList.add("question-sized");
         frontEl.innerText = card.q;
-        backEl.innerText = card.a;
     }
 
-    if (fcFlipped) {
-        backArea.style.display = "block";
-        rateCard.style.display = "block";
-        hintEl.innerText = "Rate recall below to advance";
+    const { correctAnswer, options } = buildFlashcardChoices(card, dir, allItems);
+
+    options.forEach((optText, idx) => {
+        const btn = document.createElement("button");
+        btn.className = "mc-option-btn";
+        btn.innerText = optText;
+        btn.onclick = () => selectFlashcardAnswer(idx, optText, correctAnswer, card);
+        optionsContainer.appendChild(btn);
+    });
+}
+
+function selectFlashcardAnswer(selectedIdx, selectedText, correctAnswer, card) {
+    if (fcAnswered) return;
+    fcAnswered = true;
+    fcAttemptedCount++;
+
+    const isCorrect = selectedText === correctAnswer;
+    const buttons = document.querySelectorAll("#fc-options-container .mc-option-btn");
+
+    buttons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (btn.innerText === correctAnswer) {
+            btn.classList.add("correct");
+        } else if (idx === selectedIdx && !isCorrect) {
+            btn.classList.add("incorrect");
+        } else {
+            btn.classList.add("dimmed");
+        }
+    });
+
+    if (isCorrect) {
+        fcCorrectCount++;
+        appState.study.mastery[card.id] = 5;
     } else {
-        backArea.style.display = "none";
-        rateCard.style.display = "none";
-        hintEl.innerText = "Tap card to reveal answer";
+        appState.study.mastery[card.id] = 1;
     }
-}
-
-function flipFlashcard() {
-    if (fcDeck.length === 0) return;
-    fcFlipped = !fcFlipped;
-    renderFlashcard();
-}
-
-function rateFlashcard(score) {
-    if (fcDeck.length === 0) return;
-    const card = fcDeck[fcIndex];
-    appState.study.mastery[card.id] = score;
+    updateFlashcardStats();
     saveState();
 
-    fcFlipped = false;
+    const nextBtn = document.getElementById("fc-next-btn");
+    nextBtn.innerText = (fcIndex + 1 >= fcDeck.length) ? "Reshuffle & Restart Deck" : "Next Card";
+    nextBtn.style.display = "block";
+}
+
+function nextFlashcard() {
     fcIndex++;
     if (fcIndex >= fcDeck.length) {
         resetFlashcardDeck();
