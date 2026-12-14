@@ -639,7 +639,7 @@
             <div class="history-list" id="history-log-container"></div>
         </div>
 
-        <button class="btn btn-secondary" onclick="resetApp()">Force Hard Reset & Re-shuffle Katas</button>
+        <button class="btn btn-secondary" onclick="confirmResetApp()">Force Hard Reset & Re-shuffle Katas</button>
         
         <div class="version-text app-version-display"></div>
     </section>
@@ -856,7 +856,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.23";
+const APP_VERSION = "2.24";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -1138,6 +1138,12 @@ function submitLogAndNext() {
     document.querySelectorAll('.btn-rate').forEach(btn => btn.classList.remove('selected'));
     document.getElementById('next-button').style.display = 'none';
     getNextKata();
+}
+
+function confirmResetApp() {
+    if (confirm("Reset the current kata cycle and re-shuffle all forms?")) {
+        resetApp();
+    }
 }
 
 function resetApp() {
