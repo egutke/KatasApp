@@ -261,16 +261,16 @@
         .ios-install-content ol b { color: var(--text-main); }
         .ios-install-close { background: none; border: none; color: var(--text-muted); font-size: 1.2rem; cursor: pointer; padding: 0 0 0 12px; line-height: 1; }
 
-        /* --- 5-Tab Bottom Navigation Bar --- */
+        /* --- 6-Tab Bottom Navigation Bar --- */
         .bottom-nav {
             position: fixed; bottom: 0; left: 0; right: 0; background-color: var(--bg-surface);
-            display: grid; grid-template-columns: repeat(5, 1fr); border-top: 1px solid rgba(255,255,255,0.08);
+            display: grid; grid-template-columns: repeat(6, 1fr); border-top: 1px solid rgba(255,255,255,0.08);
             z-index: 1000; padding-bottom: env(safe-area-inset-bottom); 
         }
         .nav-item {
-            background: none; border: none; color: var(--text-muted); padding: 11px 2px;
-            font-size: 0.68rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column;
-            align-items: center; gap: 3px; text-transform: uppercase; letter-spacing: 0.3px;
+            background: none; border: none; color: var(--text-muted); padding: 11px 1px;
+            font-size: 0.64rem; font-weight: 700; cursor: pointer; display: flex; flex-direction: column;
+            align-items: center; gap: 3px; text-transform: uppercase; letter-spacing: 0.2px;
         }
         .nav-item.active { color: var(--accent); }
         .nav-item svg { width: 20px; height: 20px; fill: currentColor; }
@@ -328,6 +328,44 @@
             line-height: 1.45;
             margin: 0;
         }
+
+                /* --- Help & FAQ Styling --- */
+        .help-list { display: flex; flex-direction: column; gap: 12px; }
+        .help-item {
+            padding-bottom: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+        }
+        .help-item:last-child { padding-bottom: 0; border-bottom: none; }
+        .help-q {
+            font-size: 0.92rem;
+            font-weight: 700;
+            color: var(--text-main);
+            margin-bottom: 4px;
+            line-height: 1.35;
+        }
+        .help-a {
+            font-size: 0.86rem;
+            color: var(--text-muted);
+            line-height: 1.45;
+        }
+        .help-a b { color: var(--text-main); }
+        .btn-email-link {
+            display: block;
+            width: 100%;
+            background-color: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            text-align: center;
+            border-radius: var(--border-radius);
+            padding: 14px;
+            font-size: 0.98rem;
+            font-weight: bold;
+            letter-spacing: 0.4px;
+            margin-top: 12px;
+            box-shadow: 0 4px 10px rgba(255, 71, 87, 0.25);
+            transition: var(--transition);
+        }
+        .btn-email-link:active { transform: scale(0.98); background-color: var(--accent-hover); }
 
         /* --- App Version Text --- */
         .version-text {
@@ -638,6 +676,69 @@
         
         <div class="version-text app-version-display"></div>
     </section>
+
+    <!-- ==================== VIEW 6: HELP & FAQ ==================== -->
+    <section id="view-help" class="view-panel">
+        <div class="card">
+            <div class="card-title standalone">Quick Start Guide</div>
+            <div class="help-list">
+                <div class="help-item">
+                    <div class="help-q">1. Set Your Current Belt Rank</div>
+                    <div class="help-a">Open the <b>Settings</b> tab and choose the belt rank you <i>currently hold</i>. The app automatically loads the open-hand katas, weapons forms, study drills, and testing requirements you need to learn for your <b>next</b> rank test.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">2. Practice Katas (Katas Tab)</div>
+                    <div class="help-a">Tap <b>Hajime!</b> to draw a form. After practicing, rate your performance (<b>Fix</b>, <b>OK</b>, or <b>Sharp</b>) and tap <b>Next</b>. Forms will not repeat until you complete your active cycle.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">3. Drill Terminology &amp; History (Study Tab)</div>
+                    <div class="help-a">Answer multiple-choice questions on Japanese terminology, kanji, Yoshukai lineage, precepts, and weapon origins. Missed items automatically repeat more frequently until mastered.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">4. Take a Practice Test (Test Tab)</div>
+                    <div class="help-a">Choose a 10-question Quick Drill, a 25-question Belt Rank Mock Exam, a timed 30-minute Black Belt Practice Exam, a Vocabulary-only test, or a review of missed items.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">5. Track Readiness &amp; Requirements (Data Tab)</div>
+                    <div class="help-a">View your <b>Next Test Requirements</b> checklist (including katas, weapons, <i>Ippon Kumite</i>, breaking, combinations, self-defense, and testing fees) and check off items as you master them.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title standalone">Frequently Asked Questions</div>
+            <div class="help-list">
+                <div class="help-item">
+                    <div class="help-q">Should I pick my current belt or the belt I am testing for?</div>
+                    <div class="help-a">Select your <b>Current Belt Rank</b> in <b>Settings</b>. For example, if you currently hold 6th KYU Blue Belt, select <i>6th KYU Blue Belt</i> to practice the new material required to test for 5th KYU.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">What is the difference between "Cumulative" and "Current Rank Only"?</div>
+                    <div class="help-a"><b>Cumulative (Rank &amp; Below)</b> includes everything from 10th KYU up through your current rank. <b>Current Rank Only</b> filters katas and study drills strictly to the new material for your current rank tier.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">Where is my progress saved? Is any data tracked?</div>
+                    <div class="help-a">No personal data is tracked or sent to any server. All progress, test scores, and checklist items stay locally on your phone or browser.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">How do I move my progress to another device or avoid losing it?</div>
+                    <div class="help-a">In <b>Settings &rarr; Data Management</b>, tap <b>Export Full Backup (JSON)</b> to save a backup file to your device, and use <b>Import Backup</b> to restore it anytime.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">Can I install this app on my home screen and use it offline?</div>
+                    <div class="help-a">Yes. On Android (Chrome), tap <b>Install App to Phone</b> in <b>Settings</b> or use Chrome's <b>Add to Home screen</b> menu. On iPhone (Safari), tap <b>Share &rarr; Add to Home Screen</b>. Once loaded, the app works offline without an internet connection.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="card-title standalone">Questions, Corrections, or Feedback</div>
+            <div class="help-a">Have a question about the app, found a bug, or noticed a curriculum typo?</div>
+            <a class="btn-email-link" href="mailto:egutke@gmail.com?subject=Yoshukai%20Training%20App%20Feedback">Email egutke@gmail.com</a>
+        </div>
+
+        <div class="version-text app-version-display"></div>
+    </section>
 </div>
 
 <!-- iOS Install Banner -->
@@ -653,7 +754,7 @@
     <button class="ios-install-close" onclick="dismissIosBanner()">✕</button>
 </div>
 
-<!-- 5-Tab Bottom Bar -->
+<!-- 6-Tab Bottom Bar -->
 <nav class="bottom-nav">
     <button class="nav-item active" id="nav-train" onclick="switchView('train')">
         <svg viewBox="0 0 24 24"><path d="M12 2c5.52 0 10 4.48 10 10s-4.48 10-10 10S2 17.52 2 12 6.48 2 12 2zm1 10h3l-4-4-4 4h3v4h2v-4z"/></svg>
@@ -674,6 +775,10 @@
     <button class="nav-item" id="nav-settings" onclick="switchView('settings')">
         <svg viewBox="0 0 24 24"><path d="M19.14 12.94c.04-.3.06-.61.06-.94 0-.32-.02-.64-.07-.94l2.03-1.58c.18-.14.23-.41.12-.61l-1.92-3.32c-.12-.22-.37-.29-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54c-.04-.24-.24-.41-.48-.41h-3.84c-.24 0-.43.17-.47.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96c-.22-.08-.47 0-.59.22L2.74 8.87c-.12.21-.08.47.12.61l2.03 1.58c-.05.3-.09.63-.09.94s.02.64.07.94l-2.03 1.58c-.18.14-.23.41-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.24.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6c-1.98 0-3.6-1.62-3.6-3.6s1.62-3.6 3.6-3.6 3.6 1.62 3.6 3.6-1.62 3.6-3.6 3.6z"/></svg>
         Settings
+    </button>
+    <button class="nav-item" id="nav-help" onclick="switchView('help')">
+        <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H8c0-2.21 1.79-4 4-4s4 1.79 4 4c0 .88-.36 1.68-.93 2.25z"/></svg>
+        Help
     </button>
 </nav>
 
@@ -709,7 +814,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.20";
+const APP_VERSION = "2.21";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -1626,7 +1731,8 @@ const VIEW_TITLES = {
     flashcards: "Knowledge Drill",
     quiz: "Practice Test",
     metrics: "Training Data & Stats",
-    settings: "Settings"
+    settings: "Settings",
+    help: "Help & FAQ"
 };
 
 function switchView(targetViewId) {
