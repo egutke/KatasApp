@@ -305,29 +305,16 @@
         .req-subline { display: block; padding: 1px 0; }
         .req-item.checked .req-item-text { text-decoration: line-through; opacity: 0.55; }
 
-        /* --- First-Time Welcome Callout --- */
-        .welcome-banner {
-            background-color: rgba(255, 71, 87, 0.14);
-            border: 1px solid rgba(255, 71, 87, 0.55);
-            border-radius: var(--border-radius);
-            padding: 14px 16px;
-            margin-bottom: 14px;
-            animation: viewFadeIn 0.25s ease-out;
-        }
-        .welcome-banner strong {
-            display: block;
-            color: var(--accent);
-            font-size: 0.92rem;
-            text-transform: uppercase;
-            letter-spacing: 0.8px;
-            margin-bottom: 4px;
-        }
-        .welcome-banner p {
-            color: var(--text-main);
-            font-size: 0.88rem;
+        /* --- First-Time Onboarding Page --- */
+        body.onboarding-mode { padding-bottom: 24px; }
+        body.onboarding-mode .bottom-nav { display: none; }
+        .welcome-intro-text {
+            font-size: 0.9rem;
+            color: var(--text-muted);
             line-height: 1.45;
-            margin: 0;
+            margin-bottom: 14px;
         }
+        .welcome-intro-text b { color: var(--text-main); }
 
                 /* --- Help & FAQ Styling --- */
         .help-list { display: flex; flex-direction: column; gap: 12px; }
@@ -385,6 +372,66 @@
         <p>Strive for Excellence!</p>
         <div id="section-subheader" class="section-subheader">Kata Trainer</div>
     </header>
+
+    <!-- ==================== VIEW 0: FIRST-TIME WELCOME ==================== -->
+    <section id="view-welcome" class="view-panel">
+        <div class="card">
+            <div class="card-title standalone">Select Your Current Belt Rank</div>
+            <p class="welcome-intro-text">
+                Choose the belt rank you <b>currently hold</b>. The app will automatically load the katas, study drills, and testing requirements for your <b>next</b> belt test. You can change your rank anytime later in the <b>Settings</b> tab.
+            </p>
+            <div class="form-group">
+                <label class="dropdown-label" for="welcomeRankSelect">Current Belt Rank</label>
+                <select id="welcomeRankSelect" onchange="previewWelcomeRank()">
+                    <option value="10">10th KYU White Belt</option>
+                    <option value="8">8th KYU Yellow Belt</option>
+                    <option value="7">7th KYU Yellow Belt</option>
+                    <option value="6">6th KYU Blue Belt</option>
+                    <option value="5">5th KYU Blue Belt</option>
+                    <option value="4">4th KYU Green Belt</option>
+                    <option value="3">3rd KYU Green Belt</option>
+                    <option value="2">2nd KYU Brown Belt</option>
+                    <option value="1">1st KYU Brown Belt</option>
+                    <option value="b1">1st Degree Black Belt</option>
+                    <option value="b2">2nd Degree Black Belt</option>
+                    <option value="b3">3rd Degree Black Belt</option>
+                </select>
+            </div>
+            <button class="btn" onclick="completeWelcomeSetup()">Save Rank &amp; Continue</button>
+        </div>
+
+        <div class="card">
+            <div class="card-title standalone">How to Use This App</div>
+            <div class="help-list">
+                <div class="help-item">
+                    <div class="help-q">Katas Tab</div>
+                    <div class="help-a">Tap <b>Hajime!</b> to draw a form, rate your performance (<b>Fix</b>, <b>OK</b>, or <b>Sharp</b>), and cycle through your open-hand and weapon katas without repeats.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">Study Tab</div>
+                    <div class="help-a">Drill Japanese terminology, kanji, Yoshukai lineage, precepts, and weapon origins with multiple-choice cards that repeat missed items until mastered.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">Test Tab</div>
+                    <div class="help-a">Take quick 10-question drills, 25-question rank mock exams, or a timed 30-minute Black Belt practice exam.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">Data Tab</div>
+                    <div class="help-a">Track your <b>Next Test Requirements</b> checklist (katas, weapons, <i>Ippon Kumite</i>, breaking, combinations, and fees) plus session stats.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">Settings &amp; Help Tabs</div>
+                    <div class="help-a">Update your <b>Current Belt Rank</b>, toggle weapons, export/import backups, or view full FAQs anytime.</div>
+                </div>
+                <div class="help-item">
+                    <div class="help-q">Privacy &amp; Data Security</div>
+                    <div class="help-a">No personal data is tracked, collected, or sent to any server. All progress and settings stay locally on your device, and you can export a JSON backup anytime in <b>Settings</b>.</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="version-text app-version-display"></div>
+    </section>
 
     <!-- ==================== VIEW 1: KATA TRAINER ==================== -->
     <main id="view-train" class="view-panel active">
@@ -603,11 +650,6 @@
             📥 Install App to Phone
         </button>
 
-        <div id="welcome-rank-banner" class="welcome-banner" style="display: none;">
-            <strong>Welcome to Yoshukai Trainer!</strong>
-            <p>Please select your <b>Current Belt Rank</b> below to load your katas, study drills, and next-rank testing checklist. You can return to the <b>Settings</b> tab anytime to update your rank.</p>
-        </div>
-
         <div class="card">
             <div class="card-title standalone">Curriculum & Study Scope</div>
             <div class="form-group">
@@ -814,7 +856,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.21";
+const APP_VERSION = "2.23";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -921,9 +963,10 @@ function initApp() {
     resetFlashcardDeck();
 
     if (isFirstVisit) {
-        const welcomeBanner = document.getElementById("welcome-rank-banner");
-        if (welcomeBanner) welcomeBanner.style.display = "block";
-        switchView('settings');
+        document.body.classList.add("onboarding-mode");
+        const welcomeSel = document.getElementById("welcomeRankSelect");
+        if (welcomeSel) welcomeSel.value = appState.settings.rankId;
+        switchView('welcome');
     }
     
     checkIosInstall();
@@ -1727,6 +1770,7 @@ function renderUI() {
 }
 
 const VIEW_TITLES = {
+    welcome: "Welcome",
     train: "Kata Trainer",
     flashcards: "Knowledge Drill",
     quiz: "Practice Test",
@@ -1738,13 +1782,29 @@ const VIEW_TITLES = {
 function switchView(targetViewId) {
     document.querySelectorAll('.view-panel').forEach(panel => panel.classList.remove('active'));
     document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-    document.getElementById(`view-${targetViewId}`).classList.add('active');
-    document.getElementById(`nav-${targetViewId}`).classList.add('active');
+    const targetPanel = document.getElementById(`view-${targetViewId}`);
+    if (targetPanel) targetPanel.classList.add('active');
+    const targetNav = document.getElementById(`nav-${targetViewId}`);
+    if (targetNav) targetNav.classList.add('active');
     const subheaderEl = document.getElementById('section-subheader');
     if (subheaderEl) {
         subheaderEl.innerText = VIEW_TITLES[targetViewId] || "";
     }
     if (targetViewId === 'metrics') { renderTestingRequirements(); renderUI(); }
+}
+
+function previewWelcomeRank() {
+    const sel = document.getElementById("welcomeRankSelect");
+    if (sel) updateBeltTheme(sel.value);
+}
+
+function completeWelcomeSetup() {
+    const welcomeSel = document.getElementById("welcomeRankSelect");
+    const chosenRank = welcomeSel ? welcomeSel.value : "10";
+    document.getElementById("rankSelect").value = chosenRank;
+    document.body.classList.remove("onboarding-mode");
+    handleDropdownChange();
+    switchView("train");
 }
 
 // --- iOS Install Detection ---
