@@ -643,7 +643,7 @@ const TESTING_REQUIREMENTS = {
   "1": {
     nextRank: "1st Degree Black Belt (Shodan)",
     fee: "$150 + 4 Gi Photos (2x2) + Yoshukai Tie & Suit Patch ($50 set)",
-    notes: "Written Black Belt Exam (30 min) + dress suit, hakama, tonfa, and katana required.",
+    notes: "Written Black Belt Exam (30 min) + uniform, dress suit (with tie & patch), hakama, nunchaku, bo, and sai required.",
     items: [
       { id: "req1_kata", cat: "Kata", text: "All Open-Hand Katas thru Rohai Sho" },
       { id: "req1_wpn", cat: "Weapons", text: "Bo: Kihon Shodan, Nidan, Sandan\nNunchaku: Kihon Kata, Kihon Shodan, Yoshu\nSai: Zen Shin Kotai, Shihohai, Rohai Sho" },

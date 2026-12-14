@@ -1,5 +1,6 @@
-const CACHE_NAME = 'yoshukai-app-v2.24';
+const CACHE_NAME = 'yoshukai-app-v2.26';
 const ASSETS_TO_CACHE = [
+  './',
   './index.html',
   './study-data.js',
   './manifest.json',
@@ -10,9 +11,11 @@ const ASSETS_TO_CACHE = [
 self.addEventListener('install', event => {
   event.waitUntil(
     caches.open(CACHE_NAME).then(cache => {
-      ASSETS_TO_CACHE.forEach(file => {
-        cache.add(file).catch(err => console.error(`Failed to cache: ${file}`, err));
-      });
+      return Promise.all(
+        ASSETS_TO_CACHE.map(file => {
+          return cache.add(file).catch(err => console.error(`Failed to cache: ${file}`, err));
+        })
+      );
     })
   );
   self.skipWaiting();

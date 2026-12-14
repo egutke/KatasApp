@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Yoshukai Karate & Study Trainer</title>
     
     <!-- PWA Links -->
@@ -476,7 +476,8 @@
                         <option value="History & Lineage">History & Lineage</option>
                         <option value="Philosophy & Precepts">Philosophy & Precepts</option>
                         <option value="Kanji Recognition">Kanji Recognition</option>
-                        <option value="Weapon Origins">Weapon Origins</option>
+                        <option value="Dojo Rules &amp; Etiquette">Dojo Rules &amp; Etiquette</option>
+                    <option value="Weapon Origins">Weapon Origins</option>
                     </select>
                 </div>
                 <div class="form-group" style="margin:0;">
@@ -536,6 +537,7 @@
                     <option value="History & Lineage">History & Lineage</option>
                     <option value="Philosophy & Precepts">Philosophy & Precepts</option>
                     <option value="Kanji Recognition">Kanji Recognition</option>
+                    <option value="Dojo Rules &amp; Etiquette">Dojo Rules &amp; Etiquette</option>
                     <option value="Weapon Origins">Weapon Origins</option>
                 </select>
             </div>
@@ -856,7 +858,7 @@ function installPWA() {
 }
 
 // --- App Constants ---
-const APP_VERSION = "2.24";
+const APP_VERSION = "2.26";
 const RANK_ORDER = ["10", "8", "7", "6", "5", "4", "3", "2", "1", "b1", "b2", "b3"];
 
 // --- Curriculum Engine ---
@@ -890,8 +892,124 @@ function updateBeltTheme(rankId) {
     root.style.setProperty('--bg-primary', themeColor);
 }
 
+// --- Security & Validation Helpers ---
+function escapeHtml(val) {
+    return String(val ?? "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+}
+
+function isPlainObject(obj) {
+    return typeof obj === "object" && obj !== null && !Array.isArray(obj);
+}
+
+function sanitizeStringArray(arr) {
+    if (!Array.isArray(arr)) return [];
+    return arr.filter(x => typeof x === "string").map(x => x.slice(0, 120));
+}
+
+function validateAndNormalizeState(parsed, isBackupImport = false) {
+    if (!isPlainObject(parsed)) {
+        throw new Error("Invalid state format");
+    }
+    if (isBackupImport) {
+        const hasRecognizedKey = ["settings", "activePool", "history", "study"].some(k => isPlainObject(parsed[k]) || Array.isArray(parsed[k]));
+        if (!hasRecognizedKey) {
+            throw new Error("Unrecognized backup structure");
+        }
+    }
+
+    const normalized = JSON.parse(JSON.stringify(DEFAULT_STATE));
+    normalized.hasCompletedOnboarding = typeof parsed.hasCompletedOnboarding === "boolean" ? parsed.hasCompletedOnboarding : true;
+
+    if (isPlainObject(parsed.settings)) {
+        if (RANK_ORDER.includes(parsed.settings.rankId)) {
+            normalized.settings.rankId = parsed.settings.rankId;
+        }
+        if (parsed.settings.scope === "cumulative" || parsed.settings.scope === "single") {
+            normalized.settings.scope = parsed.settings.scope;
+        }
+        if (parsed.settings.order === "random" || parsed.settings.order === "sequential") {
+            normalized.settings.order = parsed.settings.order;
+        }
+        if (isPlainObject(parsed.settings.weapons)) {
+            ["nunchaku", "bo", "sai", "tonfa"].forEach(wpn => {
+                if (typeof parsed.settings.weapons[wpn] === "boolean") {
+                    normalized.settings.weapons[wpn] = parsed.settings.weapons[wpn];
+                }
+            });
+        }
+    }
+
+    if (isPlainObject(parsed.activePool)) {
+        normalized.activePool.openHand = sanitizeStringArray(parsed.activePool.openHand);
+        if (isPlainObject(parsed.activePool.weapons)) {
+            ["nunchaku", "bo", "sai", "tonfa"].forEach(wpn => {
+                normalized.activePool.weapons[wpn] = sanitizeStringArray(parsed.activePool.weapons[wpn]);
+            });
+        }
+    }
+
+    if (isPlainObject(parsed.uiState)) {
+        if (parsed.uiState.nextTypeNeeded === "open" || parsed.uiState.nextTypeNeeded === "weapon") {
+            normalized.uiState.nextTypeNeeded = parsed.uiState.nextTypeNeeded;
+        }
+        if (typeof parsed.uiState.kata === "string") normalized.uiState.kata = parsed.uiState.kata.slice(0, 120);
+        if (typeof parsed.uiState.type === "string") normalized.uiState.type = parsed.uiState.type.slice(0, 80);
+        if (typeof parsed.uiState.status === "string") normalized.uiState.status = parsed.uiState.status.slice(0, 80);
+    }
+
+    if (Array.isArray(parsed.history)) {
+        normalized.history = parsed.history
+            .filter(item => isPlainObject(item) && typeof item.kataName === "string")
+            .slice(0, 200)
+            .map(item => ({
+                id: typeof item.id === "string" ? item.id.slice(0, 64) : String(Date.now()),
+                timestamp: typeof item.timestamp === "string" ? item.timestamp.slice(0, 40) : new Date().toISOString(),
+                kataName: item.kataName.slice(0, 120),
+                type: typeof item.type === "string" ? item.type.slice(0, 60) : "Open Hand",
+                rating: [1, 3, 5].includes(Number(item.rating)) ? Number(item.rating) : 3
+            }));
+    }
+
+    if (isPlainObject(parsed.study)) {
+        if (isPlainObject(parsed.study.mastery)) {
+            Object.entries(parsed.study.mastery).forEach(([k, v]) => {
+                if (typeof k === "string" && k.length <= 64 && [1, 3, 5].includes(Number(v))) {
+                    normalized.study.mastery[k] = Number(v);
+                }
+            });
+        }
+        if (Array.isArray(parsed.study.quizHistory)) {
+            normalized.study.quizHistory = parsed.study.quizHistory
+                .filter(q => isPlainObject(q) && Number.isFinite(Number(q.score)) && Number.isFinite(Number(q.total)))
+                .slice(0, 100)
+                .map(q => ({
+                    date: typeof q.date === "string" ? q.date.slice(0, 40) : new Date().toISOString(),
+                    mode: typeof q.mode === "string" ? q.mode.slice(0, 80) : "Practice Test",
+                    score: Math.max(0, Math.round(Number(q.score))),
+                    total: Math.max(1, Math.round(Number(q.total))),
+                    pct: Number.isFinite(Number(q.pct)) ? Math.min(100, Math.max(0, Math.round(Number(q.pct)))) : 0
+                }));
+        }
+        if (isPlainObject(parsed.study.checkedReqs)) {
+            Object.entries(parsed.study.checkedReqs).forEach(([k, v]) => {
+                if (typeof k === "string" && k.length <= 64 && typeof v === "boolean") {
+                    normalized.study.checkedReqs[k] = v;
+                }
+            });
+        }
+    }
+
+    return normalized;
+}
+
 // --- Centralized App State ---
 const DEFAULT_STATE = {
+    hasCompletedOnboarding: false,
     settings: { 
         rankId: "10", scope: "cumulative", order: "random",
         weapons: { nunchaku: true, bo: true, sai: true, tonfa: true }
@@ -918,34 +1036,24 @@ function initApp() {
     });
 
     const saved = localStorage.getItem('yoshukai_app_state');
-    let isFirstVisit = false; 
 
     if (saved) {
         try {
             const parsed = JSON.parse(saved);
-            appState.settings = { ...DEFAULT_STATE.settings, ...parsed.settings };
-            appState.settings.weapons = { ...DEFAULT_STATE.settings.weapons, ...parsed.settings.weapons };
-            appState.activePool = parsed.activePool || DEFAULT_STATE.activePool;
-            appState.uiState = parsed.uiState || DEFAULT_STATE.uiState;
-            appState.history = parsed.history || [];
-            appState.study = {
-                mastery: (parsed.study && parsed.study.mastery) ? parsed.study.mastery : {},
-                quizHistory: (parsed.study && parsed.study.quizHistory) ? parsed.study.quizHistory : [],
-                checkedReqs: (parsed.study && parsed.study.checkedReqs) ? parsed.study.checkedReqs : {}
-            };
-            
-            document.getElementById("rankSelect").value = appState.settings.rankId;
-            const reqPrev = document.getElementById("reqRankPreviewSelect");
-            if (reqPrev) reqPrev.value = appState.settings.rankId;
-            document.getElementById("scopeSelect").value = appState.settings.scope;
-            document.getElementById("orderSelect").value = appState.settings.order;
+            appState = validateAndNormalizeState(parsed, false);
         } catch(e) { 
             console.error("Storage error, resetting"); 
-            isFirstVisit = true; 
+            appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
         }
     } else {
-        isFirstVisit = true; 
+        appState = JSON.parse(JSON.stringify(DEFAULT_STATE));
     }
+
+    document.getElementById("rankSelect").value = appState.settings.rankId;
+    const reqPrev = document.getElementById("reqRankPreviewSelect");
+    if (reqPrev) reqPrev.value = appState.settings.rankId;
+    document.getElementById("scopeSelect").value = appState.settings.scope;
+    document.getElementById("orderSelect").value = appState.settings.order;
     
     enforceWeaponAvailability();
     recalculateTotals();
@@ -962,11 +1070,13 @@ function initApp() {
     renderTestingRequirements();
     resetFlashcardDeck();
 
-    if (isFirstVisit) {
+    if (!appState.hasCompletedOnboarding) {
         document.body.classList.add("onboarding-mode");
         const welcomeSel = document.getElementById("welcomeRankSelect");
         if (welcomeSel) welcomeSel.value = appState.settings.rankId;
         switchView('welcome');
+    } else {
+        document.body.classList.remove("onboarding-mode");
     }
     
     checkIosInstall();
@@ -1059,6 +1169,14 @@ function recalculateTotals() {
 }
 
 function getNextKata() {
+    if (totalOpenHandCount === 0 && totalWeaponsCount === 0) {
+        appState.uiState.status = "No forms selected";
+        appState.uiState.kata = "No Katas";
+        appState.uiState.type = "Enable Weapons or Change Rank in Settings";
+        saveState();
+        return;
+    }
+
     const pool = appState.activePool;
     const weaponsLeft = getTotalWeaponsCount(pool.weapons);
     
@@ -1131,7 +1249,10 @@ function submitLogAndNext() {
         type: appState.uiState.type,
         rating: pendingRating
     };
-    appState.history.unshift(entry); 
+    appState.history.unshift(entry);
+    if (appState.history.length > 200) {
+        appState.history.length = 200;
+    }
     saveState();
 
     pendingRating = null;
@@ -1655,9 +1776,9 @@ function finishPracticeTest() {
         missedContainer.innerHTML = `<div class="card-title standalone">Review Missed (${activeQuiz.missed.length})</div>` +
             activeQuiz.missed.map(m => `
                 <div class="missed-review-item">
-                    <div class="q-line">${m.question}</div>
-                    <div class="your-ans">Your answer: ${m.chosen}</div>
-                    <div class="right-ans">Correct: ${m.correct}</div>
+                    <div class="q-line">${escapeHtml(m.question)}</div>
+                    <div class="your-ans">Your answer: ${escapeHtml(m.chosen)}</div>
+                    <div class="right-ans">Correct: ${escapeHtml(m.correct)}</div>
                 </div>
             `).join("");
         retryBtn.style.display = "block";
@@ -1700,9 +1821,9 @@ function renderTestingRequirements() {
     const badgeEl = document.getElementById("req-progress-badge");
 
     metaEl.innerHTML = `
-        <strong>Testing For: ${data.nextRank}</strong>
-        <div class="req-fee">Testing Fee: ${data.fee}</div>
-        ${data.notes ? `<div class="req-note">${data.notes}</div>` : ""}
+        <strong>Testing For: ${escapeHtml(data.nextRank)}</strong>
+        <div class="req-fee">Testing Fee: ${escapeHtml(data.fee)}</div>
+        ${data.notes ? `<div class="req-note">${escapeHtml(data.notes)}</div>` : ""}
     `;
 
     const checkedMap = appState.study.checkedReqs || {};
@@ -1710,13 +1831,14 @@ function renderTestingRequirements() {
 
     listEl.innerHTML = data.items.map(item => {
         const isChecked = !!checkedMap[item.id];
+        const safeId = escapeHtml(item.id);
         if (isChecked) doneCount++;
         return `
             <label class="req-item ${isChecked ? 'checked' : ''}">
-                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleReqCheck('${item.id}')">
+                <input type="checkbox" ${isChecked ? 'checked' : ''} onchange="toggleReqCheck('${safeId}')">
                 <div class="req-item-body">
-                    <span class="req-item-cat">${item.cat}</span>
-                    <span class="req-item-text">${item.text.split("\n").map(line => `<span class="req-subline">${line}</span>`).join("")}</span>
+                    <span class="req-item-cat">${escapeHtml(item.cat)}</span>
+                    <span class="req-item-text">${item.text.split("\n").map(line => `<span class="req-subline">${escapeHtml(line)}</span>`).join("")}</span>
                 </div>
             </label>
         `;
@@ -1762,13 +1884,14 @@ function renderUI() {
     } else {
         historyContainer.innerHTML = appState.history.map(item => {
             const dateStr = new Date(item.timestamp).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const ratingClass = [1, 3, 5].includes(Number(item.rating)) ? Number(item.rating) : "";
             return `
-                <div class="history-item rating-${item.rating}">
+                <div class="history-item rating-${ratingClass}">
                     <div>
-                        <strong>${item.kataName}</strong>
-                        <div style="font-size: 0.75rem; color: var(--text-muted);">${item.type}</div>
+                        <strong>${escapeHtml(item.kataName)}</strong>
+                        <div style="font-size: 0.75rem; color: var(--text-muted);">${escapeHtml(item.type)}</div>
                     </div>
-                    <span>${dateStr}</span>
+                    <span>${escapeHtml(dateStr)}</span>
                 </div>
             `;
         }).join('');
@@ -1807,6 +1930,7 @@ function previewWelcomeRank() {
 function completeWelcomeSetup() {
     const welcomeSel = document.getElementById("welcomeRankSelect");
     const chosenRank = welcomeSel ? welcomeSel.value : "10";
+    appState.hasCompletedOnboarding = true;
     document.getElementById("rankSelect").value = chosenRank;
     document.body.classList.remove("onboarding-mode");
     handleDropdownChange();
@@ -1839,16 +1963,24 @@ function exportStateToFile() {
 }
 
 function importStateFromFile(event) {
-    const file = event.target.files[0];
+    const inputEl = event.target;
+    const file = inputEl.files && inputEl.files[0];
     if (!file) return;
     const reader = new FileReader();
     reader.onload = function(e) {
         try {
-            appState = JSON.parse(e.target.result);
+            const parsed = JSON.parse(e.target.result);
+            const validated = validateAndNormalizeState(parsed, true);
+            validated.hasCompletedOnboarding = true;
+            appState = validated;
             saveState();
             initApp();
             alert("Backup Restored Successfully!");
-        } catch (err) { alert("Invalid backup file."); }
+        } catch (err) {
+            alert("Invalid backup file.");
+        } finally {
+            inputEl.value = "";
+        }
     };
     reader.readAsText(file);
 }
